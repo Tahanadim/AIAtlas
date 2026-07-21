@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How AI Works — A Beginner-Friendly Explanation</title>
+<meta name="description" content="How does AI actually work? A simple, no-math explanation of training data, neural networks, and how AI systems learn to make predictions.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aiatlas.example.com/blog/how-ai-works.html">
+<link rel="stylesheet" href="../styles.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How AI Works — A Beginner-Friendly Explanation">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"How AI Works — A Beginner-Friendly Explanation","description":"A simple, no-math explanation of how AI systems learn from data and make predictions.","author":{"@type":"Organization","name":"AIAtlas"},"publisher":{"@type":"Organization","name":"AIAtlas"},"mainEntityOfPage":"https://aiatlas.example.com/blog/how-ai-works.html"}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav-row">
+    <a href="../index.html" class="brand"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true"><circle cx="13" cy="6" r="3" fill="#00A896"/><circle cx="5" cy="18" r="3" fill="#1A2238"/><circle cx="21" cy="18" r="3" fill="#1A2238"/><path d="M13 9L5 15M13 9L21 15M5 18H21" stroke="#C7CCDC" stroke-width="1.4"/></svg>AIAtlas</a>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav class="primary"><a href="../index.html">Home</a><a href="../about.html">About</a><a href="index.html" class="active">Blog</a><a href="../contact.html">Contact</a></nav>
+  </div>
+</header>
+
+<div class="post-hero">
+  <div class="wrap post-hero-inner">
+    <span class="eyebrow">03 · Fundamentals</span>
+    <h1>How AI Works (Beginner-Friendly)</h1>
+    <p class="dek">No math, no jargon — just the actual idea behind how machines learn from data.</p>
+    <p class="post-meta">AI CLARITY LAB · FUNDAMENTALS SERIES</p>
+  </div>
+</div>
+
+<article class="post">
+  <div class="wrap narrow">
+    <p class="breadcrumb"><a href="../index.html">Home</a> / <a href="index.html">Blog</a> / How AI works</p>
+
+    <p>"How does AI actually work" is a question that scares people off because the real answer involves math most of us don't want to touch. So let's skip that part. Underneath almost every AI tool you've used is a technique called <strong>machine learning</strong> — and the idea behind it is simpler than it sounds. Here's roughly what happens, in order.</p>
+
+    <h2>Step 1: Training data</h2>
+    <p>Everything starts with data — text, images, audio, or numbers, usually in enormous quantities. A language model might be trained on a large portion of publicly available text on the internet; an image recognition system might be trained on millions of labeled photos.</p>
+
+    <h2>Step 2: The neural network</h2>
+    <p>The data is fed into a structure called a <span class="term">neural network</span>, loosely inspired by how neurons connect in a brain. It's made of layers of simple mathematical units that each look for small patterns — an early layer in an image model might detect edges, a later layer might combine those edges into shapes like "eye" or "wheel."</p>
+
+    <div class="fig">
+      <div class="art"><svg width="280" height="140" viewBox="0 0 280 140"><rect width="280" height="140" fill="#EFF1F6"/>
+        <g fill="#00A896"><circle cx="30" cy="40" r="7"/><circle cx="30" cy="70" r="7"/><circle cx="30" cy="100" r="7"/></g>
+        <g fill="#E8A33D"><circle cx="110" cy="30" r="7"/><circle cx="110" cy="55" r="7"/><circle cx="110" cy="85" r="7"/><circle cx="110" cy="110" r="7"/></g>
+        <g fill="#E8A33D"><circle cx="190" cy="45" r="7"/><circle cx="190" cy="75" r="7"/><circle cx="190" cy="105" r="7"/></g>
+        <circle cx="250" cy="70" r="8" fill="#1A2238"/>
+        <g stroke="#C7CCDC" stroke-width="1">
+          <line x1="30" y1="40" x2="110" y2="30"/><line x1="30" y1="40" x2="110" y2="55"/><line x1="30" y1="70" x2="110" y2="55"/><line x1="30" y1="70" x2="110" y2="85"/><line x1="30" y1="100" x2="110" y2="85"/><line x1="30" y1="100" x2="110" y2="110"/>
+          <line x1="110" y1="30" x2="190" y2="45"/><line x1="110" y1="55" x2="190" y2="45"/><line x1="110" y1="85" x2="190" y2="75"/><line x1="110" y1="110" x2="190" y2="105"/>
+          <line x1="190" y1="45" x2="250" y2="70"/><line x1="190" y1="75" x2="250" y2="70"/><line x1="190" y1="105" x2="250" y2="70"/>
+        </g>
+      </svg></div>
+      <figcaption>Data enters on the left, passes through connected layers that detect increasingly complex patterns, and produces one output on the right.</figcaption>
+    </div>
+
+    <h2>Step 3: Learning by trial and error</h2>
+    <p>At first, the network's guesses are essentially random. Every time it makes a prediction, it's compared against the correct answer, and the connections inside the network are adjusted very slightly to make that mistake less likely next time. Repeated across millions or billions of examples, the network gradually gets better — this adjustment process is what "training" actually means.</p>
+
+    <h2>Step 4: Using the trained model</h2>
+    <p>Once training is done, the result is a model with settings ("parameters") tuned by all that practice. When you type a question into a chatbot, it isn't looking up an answer in a database — it's using those learned patterns to predict, piece by piece, what a good response looks like.</p>
+
+    <div class="callout"><strong>Key idea:</strong> an AI model doesn't "know" facts the way a person does — it has learned statistical patterns from its training data. That's why it can be extremely capable and still sometimes confidently wrong.</div>
+
+    <h2>Why this explains some common AI quirks</h2>
+    <ul>
+      <li><strong>AI can be confidently wrong ("hallucinate"):</strong> because it's predicting plausible-sounding output, not looking up verified facts</li>
+      <li><strong>AI reflects patterns in its training data:</strong> including any biases present in that data</li>
+      <li><strong>AI improves with better data and more training,</strong> which is why models are regularly updated</li>
+    </ul>
+  </div>
+</article>
+
+<section class="related">
+  <div class="wrap narrow">
+    <h2 style="font-size:1.3rem;">Keep reading</h2>
+    <div class="grid-2">
+      <a href="benefits-of-ai.html" class="card" style="text-decoration:none;"><h3>Benefits of AI →</h3><p>What this technology is genuinely good for.</p></a>
+      <a href="is-ai-safe.html" class="card" style="text-decoration:none;"><h3>Is AI Safe? →</h3><p>How these quirks translate into real risks — and how to manage them.</p></a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div><h4>AIAtlas</h4><p style="max-width:32ch; color:#9AA2BC; font-size:.88rem;">A free, plain-English guide to artificial intelligence and AI tools.</p></div>
+      <div><h4>Site</h4><ul><li><a href="../index.html">Home</a></li><li><a href="../about.html">About</a></li><li><a href="index.html">Blog</a></li><li><a href="../contact.html">Contact</a></li></ul></div>
+      <div><h4>Get in touch</h4><ul><li><a href="mailto:taha.nadim.ts@gmail.com">taha.nadim.ts@gmail.com</a></li></ul></div>
+    </div>
+    <div class="bottom"><span>© 2026 AIAtlas. All information is provided for educational purposes.</span></div>
+  </div>
+</footer>
+
+<script src="../script.js"></script>
+</body>
+</html>
