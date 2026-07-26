@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIAtlas — Learn Artificial Intelligence in Plain English</title>
+<meta name="description" content="AIAtlas explains artificial intelligence in plain, beginner-friendly language: what AI is, how it works, the best AI tools, and how to use them safely.">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AIAtlas — Learn Artificial Intelligence in Plain English">
+<meta property="og:description" content="Beginner-friendly guides on what AI is, how it works, and how to choose the right AI tools.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "AIAtlas",
+  "description": "An educational website that explains artificial intelligence and AI tools in plain, beginner-friendly language.",
+  "email": "taha.nadim.ts@gmail.com"
+}
+</script>
+<style>
+/* ===== AIAtlas — shared stylesheet ===== */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
+
+:root{
+  --ink:      #171B2E;
+  --ink-soft: #4A5068;
+  --paper:    #F6F7FA;
+  --card:     #FFFFFF;
+  --line:     #E3E6ED;
+  --teal:     #00A896;
+  --teal-deep:#027368;
+  --gold:     #E8A33D;
+  --navy:     #1A2238;
+  --radius:   14px;
+}
+
+*{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  *{ animation-duration:.001ms !important; transition-duration:.001ms !important; }
+}
+
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Inter',system-ui,sans-serif;
+  line-height:1.65;
+  font-size:16px;
+}
+
+h1,h2,h3,h4{ font-family:'Space Grotesk',sans-serif; font-weight:700; line-height:1.15; margin:0 0 .5em; color:var(--navy); }
+p{ margin:0 0 1em; color:var(--ink-soft); }
+a{ color:var(--teal-deep); text-decoration:none; }
+a:hover{ text-decoration:underline; }
+code, .term{ font-family:'JetBrains Mono',monospace; font-size:.92em; }
+
+a:focus-visible, button:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; border-radius:3px; }
+
+img{ max-width:100%; height:auto; display:block; }
+
+.wrap{ max-width:1080px; margin:0 auto; padding:0 24px; }
+.narrow{ max-width:760px; margin:0 auto; padding:0 24px; }
+
+/* ---- Header / Nav ---- */
+header.site-header{
+  position:sticky; top:0; z-index:50;
+  background:rgba(246,247,250,0.92);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.nav-row{ display:flex; align-items:center; justify-content:space-between; height:68px; position:relative; }
+.brand{ display:flex; align-items:center; gap:10px; font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:1.15rem; color:var(--navy); }
+.brand:hover{ text-decoration:none; }
+.brand svg{ flex:none; }
+nav.primary{ display:flex; gap:30px; align-items:center; }
+nav.primary a{ color:var(--ink); font-weight:600; font-size:.95rem; }
+nav.primary a.active{ color:var(--teal-deep); }
+nav.primary a:hover{ text-decoration:none; color:var(--teal-deep); }
+.nav-toggle{ display:none; background:none; border:1px solid var(--line); border-radius:8px; padding:8px 10px; cursor:pointer; font-size:1rem; }
+@media (max-width:720px){
+  nav.primary{
+    position:absolute; top:68px; left:0; right:0;
+    background:var(--card); border-bottom:1px solid var(--line);
+    flex-direction:column; align-items:flex-start; gap:0;
+    display:none;
+  }
+  nav.primary.open{ display:flex; }
+  nav.primary a{ width:100%; padding:14px 24px; border-bottom:1px solid var(--line); }
+  .nav-toggle{ display:block; }
+}
+
+/* ---- Hero ---- */
+.hero{ padding:64px 0 56px; }
+.hero .eyebrow{ font-family:'JetBrains Mono',monospace; font-size:.75rem; letter-spacing:.12em; text-transform:uppercase; color:var(--teal-deep); margin-bottom:16px; display:inline-block; }
+.hero h1{ font-size:clamp(2.1rem,4.6vw,3.2rem); max-width:16ch; }
+.hero p.lede{ max-width:56ch; font-size:1.08rem; }
+.hero-grid{ display:grid; grid-template-columns:1.1fr .9fr; gap:48px; align-items:center; }
+@media (max-width:820px){ .hero-grid{ grid-template-columns:1fr; } }
+.btn{
+  display:inline-flex; align-items:center; gap:8px;
+  background:var(--navy); color:#fff; font-weight:600;
+  padding:12px 22px; border-radius:999px; font-size:.95rem;
+  border:1px solid var(--navy);
+}
+.btn:hover{ text-decoration:none; background:var(--teal-deep); border-color:var(--teal-deep); }
+.btn.ghost{ background:transparent; color:var(--navy); }
+.btn.ghost:hover{ background:var(--navy); color:#fff; }
+
+/* ---- Sections / cards ---- */
+section{ padding:56px 0; }
+section.alt{ background:var(--card); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.section-head{ margin-bottom:36px; max-width:66ch; }
+.eyebrow{ font-family:'JetBrains Mono',monospace; font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--teal-deep); }
+
+.grid-3{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+.grid-2{ display:grid; grid-template-columns:repeat(2,1fr); gap:22px; }
+@media (max-width:760px){ .grid-3, .grid-2{ grid-template-columns:1fr; } }
+
+.card{
+  background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+  padding:26px; height:100%;
+}
+.card h3{ font-size:1.08rem; margin-bottom:8px; }
+.card p{ font-size:.94rem; margin-bottom:0; }
+.card .icon{ margin-bottom:14px; }
+
+.blog-card{
+  background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+  overflow:hidden; display:flex; flex-direction:column; height:100%;
+}
+.blog-card .thumb{ background:var(--navy); aspect-ratio:16/9; display:flex; align-items:center; justify-content:center; }
+.blog-card .body{ padding:22px; display:flex; flex-direction:column; gap:8px; flex:1; }
+.blog-card .tag{ font-family:'JetBrains Mono',monospace; font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:var(--teal-deep); }
+.blog-card h3{ font-size:1.05rem; margin-bottom:4px; }
+.blog-card p{ font-size:.9rem; flex:1; }
+.blog-card .readmore{ font-weight:600; font-size:.88rem; }
+
+/* ---- Article pages ---- */
+article.post{ padding:52px 0 72px; }
+.post-hero{ background:var(--navy); padding:0; }
+.post-hero-inner{ padding:52px 0 40px; }
+.post-hero .eyebrow{ color:var(--gold); }
+.post-hero h1{ color:#fff; max-width:20ch; }
+.post-hero p.dek{ color:#C7CCDC; max-width:60ch; font-size:1.05rem; }
+.post-meta{ font-family:'JetBrains Mono',monospace; font-size:.75rem; color:#9AA2BC; margin-top:18px; }
+
+article.post h2{ font-size:1.55rem; margin-top:2.2em; }
+article.post h3{ font-size:1.2rem; margin-top:1.6em; }
+article.post p, article.post li{ font-size:1.02rem; color:var(--ink); }
+article.post ul, article.post ol{ padding-left:1.3em; color:var(--ink); }
+article.post li{ margin-bottom:.5em; }
+.callout{
+  background:#EAF7F4; border-left:4px solid var(--teal); border-radius:8px;
+  padding:18px 20px; margin:1.8em 0; font-size:.96rem;
+}
+.callout strong{ color:var(--navy); }
+.fig{ margin:2em 0; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; background:var(--card); }
+.fig .art{ display:flex; align-items:center; justify-content:center; background:#EFF1F6; padding:18px; }
+.fig figcaption{ font-size:.82rem; color:var(--ink-soft); padding:10px 16px; border-top:1px solid var(--line); }
+table.compare{ width:100%; border-collapse:collapse; margin:1.6em 0; font-size:.94rem; }
+table.compare th, table.compare td{ border:1px solid var(--line); padding:10px 12px; text-align:left; }
+table.compare th{ background:var(--navy); color:#fff; font-family:'Space Grotesk',sans-serif; }
+table.compare tr:nth-child(even) td{ background:#FBFBFD; }
+
+dl.glossary-list{ margin:0; }
+.glossary-term{ border-bottom:1px solid var(--line); padding:20px 0; }
+.glossary-term dt{ font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:1.05rem; color:var(--navy); }
+.glossary-term dd{ margin:6px 0 0; color:var(--ink-soft); }
+
+.related{ background:var(--card); border-top:1px solid var(--line); padding:48px 0; }
+
+/* ---- FAQ ---- */
+.faq details{ background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 20px; margin-bottom:12px; }
+.faq summary{ font-family:'Space Grotesk',sans-serif; font-weight:600; cursor:pointer; color:var(--navy); }
+.faq p{ margin:10px 0 0; }
+
+/* ---- Contact ---- */
+.contact-card{
+  background:var(--navy); color:#fff; border-radius:var(--radius);
+  padding:40px; display:flex; flex-direction:column; gap:18px;
+}
+.contact-card a{ color:var(--gold); font-weight:700; font-size:1.15rem; }
+.contact-row{ display:flex; gap:14px; align-items:center; }
+
+/* ---- Footer ---- */
+footer.site-footer{ background:var(--navy); color:#C7CCDC; padding:48px 0 32px; margin-top:40px; }
+footer.site-footer a{ color:#C7CCDC; }
+footer.site-footer .cols{ display:flex; justify-content:space-between; gap:32px; flex-wrap:wrap; }
+footer.site-footer h4{ color:#fff; font-size:.95rem; margin-bottom:12px; }
+footer.site-footer ul{ list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:8px; font-size:.9rem; }
+footer.site-footer .bottom{ margin-top:32px; padding-top:20px; border-top:1px solid rgba(255,255,255,.12); font-size:.8rem; color:#8890AC; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+
+.breadcrumb{ font-size:.82rem; color:var(--ink-soft); margin-bottom:18px; }
+.breadcrumb a{ color:var(--ink-soft); }
+
+
+.page-section{ display:none; }
+.page-section.is-active{ display:block; }
+
+</style>
+</head>
+<body>
+
+<header class="site-header">
+<div class="wrap nav-row">
+<a class="brand" href="#home">
+<svg aria-hidden="true" fill="none" height="26" viewbox="0 0 26 26" width="26" xmlns="http://www.w3.org/2000/svg">
+<circle cx="13" cy="6" fill="#00A896" r="3"></circle>
+<circle cx="5" cy="18" fill="#1A2238" r="3"></circle>
+<circle cx="21" cy="18" fill="#1A2238" r="3"></circle>
+<path d="M13 9L5 15M13 9L21 15M5 18H21" stroke="#C7CCDC" stroke-width="1.4"></path>
+</svg>
+      AIAtlas
+    </a>
+<button aria-expanded="false" aria-label="Toggle navigation" class="nav-toggle">☰</button>
+<nav class="primary">
+<a class="" href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#blog">Blog</a>
+<a href="#contact">Contact</a>
+</nav>
+</div>
+</header>
+
+<main>
+<section class="page-section is-active" id="page-home">
+<section class="hero">
+<div class="wrap hero-grid">
+<div>
+<span class="eyebrow">Artificial intelligence, explained simply</span>
+<h1>Understand AI without the jargon.</h1>
+<p class="lede">I kept noticing the same thing: most "AI explained" content assumes you already know what AI is. So I started writing down plain explanations for myself, and this site is basically that notebook, cleaned up and shared — what AI actually is, how it works, which tools are worth your time, and how to not get burned using them.</p>
+<div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:26px;">
+<a class="btn" href="#blog">Start reading the blog →</a>
+<a class="btn ghost" href="#about">What's this site about?</a>
+</div>
+</div>
+<div>
+<svg aria-labelledby="heroTitle" role="img" viewbox="0 0 400 320">
+<title id="heroTitle">Illustration of a neural network of connected nodes representing artificial intelligence</title>
+<rect fill="#1A2238" height="320" rx="18" width="400" x="0" y="0"></rect>
+<g stroke="#3A4368" stroke-width="1.5">
+<line x1="90" x2="200" y1="80" y2="60"></line>
+<line x1="90" x2="200" y1="80" y2="160"></line>
+<line x1="90" x2="200" y1="200" y2="160"></line>
+<line x1="90" x2="200" y1="200" y2="240"></line>
+<line x1="200" x2="310" y1="60" y2="100"></line>
+<line x1="200" x2="310" y1="160" y2="100"></line>
+<line x1="200" x2="310" y1="160" y2="220"></line>
+<line x1="200" x2="310" y1="240" y2="220"></line>
+<line x1="200" x2="200" y1="60" y2="160"></line>
+<line x1="200" x2="200" y1="160" y2="240"></line>
+</g>
+<g>
+<circle cx="90" cy="80" fill="#00A896" r="9"></circle>
+<circle cx="90" cy="200" fill="#00A896" r="9"></circle>
+<circle cx="200" cy="60" fill="#E8A33D" r="8"></circle>
+<circle cx="200" cy="160" fill="#E8A33D" r="10"></circle>
+<circle cx="200" cy="240" fill="#E8A33D" r="8"></circle>
+<circle cx="310" cy="100" fill="#00A896" r="9"></circle>
+<circle cx="310" cy="220" fill="#00A896" r="9"></circle>
+</g>
+</svg>
+</div>
+</div>
+</section>
+<section class="alt">
+<div class="wrap">
+<div class="section-head">
+<span class="eyebrow">Why this site exists</span>
+<h2>Most AI content is written for people who already understand AI. This isn't.</h2>
+<p>I got tired of articles that throw around "neural networks" and "LLMs" in the first sentence like everyone's supposed to just know. This site is for students, small business owners, and anyone who's a little sick of nodding along whenever someone says "AI-powered" in a meeting. Plain language, real examples, no pretending it's smarter or scarier than it is.</p>
+</div>
+<div class="grid-3">
+<div class="card">
+<div class="icon"><svg height="34" viewbox="0 0 34 34" width="34"><circle cx="17" cy="17" fill="none" r="15" stroke="#00A896" stroke-width="2"></circle><path d="M11 17h12M17 11v12" stroke="#00A896" stroke-width="2"></path></svg></div>
+<h3>Plain-English, on purpose</h3>
+<p>If a term shows up before it's explained, that's a mistake I fix. You shouldn't need a second tab open just to get through an article about AI.</p>
+</div>
+<div class="card">
+<div class="icon"><svg height="34" viewbox="0 0 34 34" width="34"><rect fill="none" height="26" rx="6" stroke="#E8A33D" stroke-width="2" width="26" x="4" y="4"></rect><circle cx="13" cy="14" fill="#E8A33D" r="2.4"></circle><circle cx="21" cy="14" fill="#E8A33D" r="2.4"></circle><path d="M11 22c1.8-2.4 10-2.4 12 0" fill="none" stroke="#E8A33D" stroke-width="2"></path></svg></div>
+<h3>I'll tell you where AI falls short</h3>
+<p>Half the internet is selling AI, the other half is scared of it. This site tries to just be accurate about what it's good at and where it still trips up.</p>
+</div>
+<div class="card">
+<div class="icon"><svg height="34" viewbox="0 0 34 34" width="34"><path d="M17 3l12 6v8c0 8-5.4 12.6-12 14-6.6-1.4-12-6-12-14V9l12-6z" fill="none" stroke="#1A2238" stroke-width="2"></path><path d="M12 17l4 4 7-8" fill="none" stroke="#1A2238" stroke-width="2"></path></svg></div>
+<h3>Something you can actually use</h3>
+<p>I try to end each guide with a next step, not just a wrap-up paragraph — a tool worth trying, a question worth asking.</p>
+</div>
+</div>
+</div>
+</section>
+<section>
+<div class="wrap">
+<div class="section-head">
+<span class="eyebrow">Start here</span>
+<h2>Popular guides</h2>
+<p>A few good places to begin, whether you're brand new to AI or trying to choose your first tool.</p>
+</div>
+<div class="grid-3">
+<a class="blog-card" href="#what-is-ai" style="text-decoration:none;">
+<div class="thumb"><svg height="52" viewbox="0 0 52 52" width="52"><circle cx="26" cy="26" fill="none" r="22" stroke="#00A896" stroke-width="2"></circle><circle cx="26" cy="26" fill="#00A896" r="6"></circle></svg></div>
+<div class="body">
+<span class="tag">Fundamentals</span>
+<h3>What is AI?</h3>
+<p>The clearest possible answer to the question everyone's asking, with real examples you already use.</p>
+<span class="readmore">Read the guide →</span>
+</div>
+</a>
+<a class="blog-card" href="#how-to-choose-ai-tool" style="text-decoration:none;">
+<div class="thumb"><svg height="52" viewbox="0 0 52 52" width="52"><path d="M26 6l7 14 15 2-11 11 3 15-14-7-14 7 3-15L4 22l15-2z" fill="none" stroke="#E8A33D" stroke-width="2"></path></svg></div>
+<div class="body">
+<span class="tag">Practical guide</span>
+<h3>How to Choose an AI Tool</h3>
+<p>A simple framework for picking the right AI tool for your task, budget, and comfort level.</p>
+<span class="readmore">Read the guide →</span>
+</div>
+</a>
+<a class="blog-card" href="#is-ai-safe" style="text-decoration:none;">
+<div class="thumb"><svg height="52" viewbox="0 0 52 52" width="52"><path d="M26 5l18 8v11c0 12-8 18-18 21-10-3-18-9-18-21V13l18-8z" fill="none" stroke="#1A2238" stroke-width="2"></path></svg></div>
+<div class="body">
+<span class="tag">Safety</span>
+<h3>Is AI Safe?</h3>
+<p>A balanced look at real AI risks — privacy, misinformation, bias — and how to protect yourself.</p>
+<span class="readmore">Read the guide →</span>
+</div>
+</a>
+</div>
+<div style="text-align:center; margin-top:34px;">
+<a class="btn ghost" href="#blog">See all articles →</a>
+</div>
+</div>
+</section>
+</section>
+<section class="page-section" id="page-about">
+<section class="hero">
+<div class="wrap">
+<span class="eyebrow">About this website</span>
+<h1 style="max-width:22ch;">Hi — I'm the person behind AIAtlas. Here's why it exists.</h1>
+<p class="lede">Short version: I got tired of choosing between AI content that's either trying to sell me something or trying to scare me. So I started writing the explanations I actually wanted to read, and that turned into this site.</p>
+</div>
+</section>
+<section class="alt">
+<div class="wrap narrow">
+<h2>So, what actually is AI?</h2>
+<p>If you want the short version: it's technology that lets computers do things that normally take human thinking — reading, recognizing images, spotting patterns, predicting what comes next — by learning from huge piles of data instead of being told exact rules to follow. That's it. Everything else on this site is just unpacking that one idea from different angles.</p>
+<h2>Who I'm writing this for</h2>
+<p>Honestly, I'm writing it for past-me — someone with no computer science background who kept seeing terms like "large language model" thrown around with zero explanation. You don't need to know any of that going in; every term gets explained the first time it shows up. This is probably a good fit if you're:</p>
+<ul>
+<li>A student who wants to actually get it, not just use ChatGPT without knowing what's happening</li>
+<li>Running a small business or freelancing, and trying to figure out which AI tools are worth paying for</li>
+<li>A professional who keeps hearing "AI" at work and wants an actual foundation, not more buzzwords</li>
+<li>Someone who's a bit wary of AI and wants a realistic take instead of hype in either direction</li>
+</ul>
+<h2>What's actually on here</h2>
+<p>Everything lives in the <a href="#blog">blog</a>. I laid it out so you can read straight through if you're starting from zero, or just jump to whichever one you need:</p>
+<div class="grid-2" style="margin-top:22px;">
+<div class="card">
+<h3>Fundamentals</h3>
+<p>What AI actually is, how it works under the hood (explained simply), and the different types of AI tools that exist today.</p>
+</div>
+<div class="card">
+<h3>Practical guides</h3>
+<p>How to choose the right AI tool for your needs, and an honest comparison of free versus paid options.</p>
+</div>
+<div class="card">
+<h3>Safety &amp; trust</h3>
+<p>A realistic look at whether AI is safe, covering privacy, misinformation, and bias — without exaggeration in either direction.</p>
+</div>
+<div class="card">
+<h3>Reference</h3>
+<p>A glossary of common AI terms and a general overview of well-known AI tools, so you always have somewhere to check a word or a name.</p>
+</div>
+</div>
+<h2>How I try to keep this honest</h2>
+<p>My rule for myself: clear language, accurate information, real examples, and I don't skip the parts where AI actually falls short. I go back and update articles when tools change or I get something wrong — which, writing about a field that moves this fast, happens.</p>
+<div class="callout">
+<strong>Spotted something off, or want a topic covered?</strong> Tell me — see the <a href="#contact">Contact page</a>.
+      </div>
+</div>
+</section>
+</section>
+<section class="page-section" id="page-contact">
+<section class="hero">
+<div class="wrap">
+<span class="eyebrow">Get in touch</span>
+<h1 style="max-width:20ch;">Got a question, a correction, or just want to say hi?</h1>
+<p class="lede">This is a one-person project, so it's genuinely me reading whatever you send — not a support team.</p>
+</div>
+</section>
+<section class="alt">
+<div class="wrap narrow">
+<div class="contact-card">
+<div class="contact-row">
+<svg aria-hidden="true" fill="none" height="30" viewbox="0 0 30 30" width="30"><rect height="18" rx="3" stroke="#E8A33D" stroke-width="2" width="26" x="2" y="6"></rect><path d="M3 8l12 9 12-9" fill="none" stroke="#E8A33D" stroke-width="2"></path></svg>
+<div>
+<div style="font-size:.85rem; color:#9AA2BC;">Email us directly</div>
+<a href="mailto:taha.nadim.ts@gmail.com">taha.nadim.ts@gmail.com</a>
+</div>
+</div>
+<p style="color:#C7CCDC; margin:0;">I usually reply within a few days — sometimes faster, sometimes slower depending on the week. If you tell me straight away what it's about (question, correction, or idea), I can get back to you quicker.</p>
+</div>
+<h2 style="margin-top:48px;">A few things that help</h2>
+<ul>
+<li>For a <strong>correction</strong>: the article title and the specific line you think is inaccurate</li>
+<li>For a <strong>topic request</strong>: the AI question or tool you'd like us to cover</li>
+<li>For <strong>general feedback</strong>: anything that would make the site more useful to you</li>
+</ul>
+<h2>Looking for something else first?</h2>
+<p>Before reaching out, you might find your answer already covered in the <a href="#blog">blog</a> — particularly the <a href="#ai-glossary">AI glossary</a> for quick definitions, or <a href="#is-ai-safe">Is AI Safe?</a> for common safety and privacy questions.</p>
+</div>
+</section>
+</section>
+<section class="page-section" id="page-blog">
+<section class="hero">
+<div class="wrap">
+<span class="eyebrow">The blog</span>
+<h1 style="max-width:22ch;">Eleven guides, start to finish, from "what is AI" to picking your first tool.</h1>
+<p class="lede">Read them in order if you're starting from zero, or jump straight to the one you need.</p>
+</div>
+</section>
+<section class="alt">
+<div class="wrap">
+<div class="grid-3">
+<a class="blog-card" href="#what-is-ai" style="text-decoration:none;">
+<div class="thumb"><svg height="52" viewbox="0 0 52 52" width="52"><circle cx="26" cy="26" fill="none" r="20" stroke="#00A896" stroke-width="2"></circle><circle cx="26" cy="26" fill="#00A896" r="5"></circle></svg></div>
+<div class="body"><span class="tag">01 · Fundamentals</span><h3>What is AI?</h3><p>The clearest possible answer, with everyday examples.</p><span class="readmore">Read →</span></div>
+</a>
+<a class="blog-card" href="#what-are-ai-tools" style="text-decoration:none;">
+<div class="thumb"><svg height="52" viewbox="0 0 52 52" width="52"><rect fill="none" height="32" rx="6" stroke="#E8A33D" stroke-width="2" width="32" x="10" y="10"></rect><path d="M18 26h16M26 18v16" stroke="#E8A33D" stroke-width="2"></path></svg></div>
+<div class="body"><span class="tag">02 · Fundamentals</span><h3>What Are AI Tools?</h3><p>The apps and websites built on top of AI models.</p><span class="readmore">Read →</span></div>
+</a>
+<a class="blog-card" href="#how-ai-works" style="text-decoration:none;">
+<div class="thumb"><svg height="52" viewbox="0 0 52 52" width="52"><circle cx="16" cy="18" fill="#00A896" r="5"></circle><circle cx="36" cy="18" fill="#00A896" r="5"></circle><circle cx="26" cy="36" fill="#00A896" r="5"></circle><path d="M16 18L36 18M16 18L26 36M36 18L26 36" stroke="#3A4368" stroke-width="1.5"></path></svg></div>
+<div class="body"><span class="tag">03 · Fundamentals</span><h3>How AI Works</h3><p>A beginner-friendly walkthrough, no math required.</p><span class="readmore">Read →</span></div>
+</a>
+<a class="blog-card" href="#benefits-of-ai" style="text-decoration:none;">
+<div class="thumb"><svg height="52" viewbox="0 0 52 52" width="52"><path d="M26 6l7 14 15 2-11 11 3 15-14-7-14 7 3-15L4 22l15-2z" fill="none" stroke="#00A896" stroke-width="2"></path></svg></div>
+<div class="body"><span class="tag">04 · Fundamentals</span><h3>Benefits of AI</h3><p>What AI is genuinely good for, today.</p><span class="readmore">Read →</span></div>
+</a>
+<a class="blog-card" href="#types-of-ai-tools" style="text-decoration:none;">
+<div class="thumb"><svg height="52" viewbox="0 0 52 52" width="52"><rect fill="none" height="14" rx="3" stroke="#E8A33D" stroke-width="2" width="14" x="8" y="8"></rect><rect fill="none" height="14" rx="3" stroke="#E8A33D" stroke-width="2" width="14" x="30" y="8"></rect><rect fill="none" height="14" rx="3" stroke="#E8A33D" stroke-width="2" width="14" x="19" y="30"></rect></svg></div>
+<div class="body"><span class="tag">05 · Practical</span><h3>Types of AI Tools</h3><p>Chatbots, image generators, and more — mapped out.</p><span class="readmore">Read →</span></div>
+</a>
+<a class="blog-card" href="#how-to-choose-ai-tool" style="text-decoration:none;">
+<div class="thumb"><svg height="52" viewbox="0 0 52 52" width="52"><path d="M14 38l24-24M14 38h10v-10" fill="none" stroke="#1A2238" stroke-width="2"></path><circle cx="38" cy="14" fill="#1A2238" r="4"></circle></svg></div>
+<div class="body"><span class="tag">06 · Practical</span><h3>How to Choose an AI Tool</h3><p>A simple framework for picking the right one.</p><span class="readmore">Read →</span></div>
+</a>
+<a class="blog-card" href="#is-ai-safe" style="text-decoration:none;">
+<div class="thumb"><svg height="52" viewbox="0 0 52 52" width="52"><path d="M26 5l18 8v11c0 12-8 18-18 21-10-3-18-9-18-21V13l18-8z" fill="none" stroke="#00A896" stroke-width="2"></path></svg></div>
+<div class="body"><span class="tag">07 · Safety</span><h3>Is AI Safe?</h3><p>Real risks, explained without hype or fear.</p><span class="readmore">Read →</span></div>
+</a>
+<a class="blog-card" href="#free-vs-paid-ai-tools" style="text-decoration:none;">
+<div class="thumb"><svg height="52" viewbox="0 0 52 52" width="52"><circle cx="26" cy="26" fill="none" r="18" stroke="#E8A33D" stroke-width="2"></circle><path d="M26 16v20M20 22c0-3 3-4 6-4s6 2 6 5-3 4-6 4-6 1-6 4 3 5 6 5 6-1 6-4" fill="none" stroke="#E8A33D" stroke-width="1.6"></path></svg></div>
+<div class="body"><span class="tag">08 · Practical</span><h3>Free vs Paid AI Tools</h3><p>When the free plan is enough, and when it isn't.</p><span class="readmore">Read →</span></div>
+</a>
+<a class="blog-card" href="#ai-glossary" style="text-decoration:none;">
+<div class="thumb"><svg height="52" viewbox="0 0 52 52" width="52"><rect fill="none" height="36" rx="3" stroke="#1A2238" stroke-width="2" width="32" x="10" y="8"></rect><path d="M17 18h18M17 26h18M17 34h10" stroke="#1A2238" stroke-width="2"></path></svg></div>
+<div class="body"><span class="tag">09 · Reference</span><h3>AI Glossary</h3><p>Common AI terms, defined in plain language.</p><span class="readmore">Read →</span></div>
+</a>
+</div>
+<div class="grid-3" style="margin-top:22px;">
+<a class="blog-card" href="#best-ai-tools" style="text-decoration:none; grid-column: span 1;">
+<div class="thumb"><svg height="52" viewbox="0 0 52 52" width="52"><circle cx="18" cy="30" fill="none" r="5" stroke="#00A896" stroke-width="2"></circle><circle cx="34" cy="30" fill="none" r="5" stroke="#00A896" stroke-width="2"></circle><circle cx="26" cy="14" fill="none" r="5" stroke="#00A896" stroke-width="2"></circle></svg></div>
+<div class="body"><span class="tag">10 · Reference</span><h3>Best AI Tools (Overview)</h3><p>A general map of well-known tools by category.</p><span class="readmore">Read →</span></div>
+</a>
+<a class="blog-card" href="#ai-in-education" style="text-decoration:none;">
+<div class="thumb"><svg height="52" viewbox="0 0 52 52" width="52"><path d="M26 8L6 18l20 10 20-10-20-10z" fill="none" stroke="#00A896" stroke-width="2"></path><path d="M14 23v10c0 4 6 7 12 7s12-3 12-7V23" fill="none" stroke="#00A896" stroke-width="2"></path><line stroke="#E8A33D" stroke-width="2" x1="46" x2="46" y1="18" y2="32"></line></svg></div>
+<div class="body"><span class="tag">11 · Applications</span><h3>Use of AI in Education</h3><p>How AI is actually being used in classrooms, tutoring, and studying — and where it falls short.</p><span class="readmore">Read →</span></div>
+</a>
+</div>
+</div>
+</section>
+</section>
+<section class="page-section" id="page-what-is-ai"><div><div class="post-hero">
+<div class="wrap post-hero-inner">
+<span class="eyebrow">01 · Fundamentals</span>
+<h1>What Is AI?</h1>
+<p class="dek">The most basic question, answered clearly — with examples you're probably already using today.</p>
+<p class="post-meta">AI CLARITY LAB · FUNDAMENTALS SERIES</p>
+</div>
+</div><article class="post">
+<div class="wrap narrow">
+<p class="breadcrumb"><a href="#home">Home</a> / <a href="#home">Blog</a> / What is AI?</p>
+<p>Everyone says "AI" like it means one obvious thing. It doesn't, really — but if you want the short answer: <strong>AI is technology that lets computers do things that used to require a human brain</strong> — understanding language, recognizing a face in a photo, spotting a pattern, predicting what you'll type next — by learning from huge amounts of data rather than being handed one fixed set of rules by a programmer.</p>
+<p>That's the whole idea. The rest of this article is just examples of it in action, because the definition alone doesn't really click until you see it.</p>
+<div class="fig">
+<div class="art">
+<svg height="140" viewbox="0 0 260 140" width="260"><rect fill="#EFF1F6" height="140" width="260"></rect><circle cx="60" cy="70" fill="#00A896" r="10"></circle><circle cx="130" cy="35" fill="#E8A33D" r="10"></circle><circle cx="130" cy="105" fill="#E8A33D" r="10"></circle><circle cx="200" cy="70" fill="#1A2238" r="10"></circle><g stroke="#B7BEDA" stroke-width="1.5"><line x1="60" x2="130" y1="70" y2="35"></line><line x1="60" x2="130" y1="70" y2="105"></line><line x1="130" x2="200" y1="35" y2="70"></line><line x1="130" x2="200" y1="105" y2="70"></line></g></svg>
+</div>
+<figcaption>A simplified idea of how AI systems are structured: data flows in, gets processed through connected layers, and a prediction or decision comes out.</figcaption>
+</div>
+<h2>Okay, but how is that different from normal software?</h2>
+<p>Think about a calculator app. It doesn't "learn" addition — someone coded the rule once, and it just applies it forever, the same way, every time.</p>
+<p>AI doesn't work like that. Nobody sits down and writes a rule for "what a cat looks like." Instead, you show the system a huge pile of photos labeled cat and not-cat, and it works out the pattern on its own. That's the shift — from rules a person wrote, to patterns the system found by itself.</p>
+<table class="compare">
+<thead><tr><th>Traditional software</th><th>AI system</th></tr></thead>
+<tbody>
+<tr><td>Follows rules written by a programmer</td><td>Learns patterns from data</td></tr>
+<tr><td>Same input always gives the same, predictable output</td><td>Output is a prediction, and can vary or be wrong</td></tr>
+<tr><td>Good at fixed, well-defined tasks (math, sorting)</td><td>Good at fuzzy, human-like tasks (language, images)</td></tr>
+</tbody>
+</table>
+<h2>Examples of AI you're probably already using</h2>
+<ul>
+<li><strong>Autocomplete and spelling suggestions</strong> on your phone's keyboard</li>
+<li><strong>Streaming recommendations</strong> that suggest what to watch or listen to next</li>
+<li><strong>Spam filters</strong> that sort junk email out of your inbox</li>
+<li><strong>Voice assistants</strong> like Siri or Google Assistant understanding spoken requests</li>
+<li><strong>Chatbots</strong> like ChatGPT or Gemini that answer questions and write text</li>
+<li><strong>Photo apps</strong> that automatically recognize faces or objects in your pictures</li>
+</ul>
+<h2>A quick word on "narrow" vs. "general" AI</h2>
+<p>Every AI system in everyday use today is <strong>narrow AI</strong> — it's very good at a specific task (writing, translating, recognizing images) but has no real understanding outside that task. The idea of a "general AI" that thinks and reasons across every domain the way a person does does not exist yet; it remains a research goal, not a current product.</p>
+<div class="callout"><strong>In short:</strong> AI isn't magic and it isn't a robot uprising — it's software that gets better at a task by learning from examples instead of being explicitly programmed for every situation.</div>
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<details><summary>What is AI in simple words?</summary><p>AI is technology that lets computers do tasks that normally need human thinking — like understanding language or recognizing patterns — by learning from data rather than following one fixed rule.</p></details>
+<details><summary>Is AI the same as robots?</summary><p>No. Robots are physical machines. Some robots use AI to make decisions, but most AI today is pure software running on phones, computers, and servers — no physical robot required.</p></details>
+<details><summary>Is AI the same as machine learning?</summary><p>Machine learning is the main method used to build most modern AI. AI is the broader goal; machine learning is one of the key techniques used to reach it.</p></details>
+</div>
+</div>
+</article><section class="related">
+<div class="wrap narrow">
+<h2 style="font-size:1.3rem;">Keep reading</h2>
+<div class="grid-2">
+<a class="card" href="#what-are-ai-tools" style="text-decoration:none;"><h3>What Are AI Tools? →</h3><p>See how AI turns into the apps and websites you actually use.</p></a>
+<a class="card" href="#how-ai-works" style="text-decoration:none;"><h3>How AI Works →</h3><p>A beginner-friendly look under the hood, no math required.</p></a>
+</div>
+</div>
+</section></div></section>
+<section class="page-section" id="page-what-are-ai-tools"><div><div class="post-hero">
+<div class="wrap post-hero-inner">
+<span class="eyebrow">02 · Fundamentals</span>
+<h1>What Are AI Tools?</h1>
+<p class="dek">AI is the technology. AI tools are how you actually get to use it. Here's the difference.</p>
+<p class="post-meta">AI CLARITY LAB · FUNDAMENTALS SERIES</p>
+</div>
+</div><article class="post">
+<div class="wrap narrow">
+<p class="breadcrumb"><a href="#home">Home</a> / <a href="#home">Blog</a> / What are AI tools?</p>
+<p>Once you know AI is just a way of learning patterns from data, a natural question shows up: how do you actually <em>use</em> that? You don't talk to a "neural network" directly. You use an <strong>AI tool</strong> — an app, website, or piece of software built on top of an AI model that lets you do something with it — write an email, generate an image, summarize a document — without ever needing to know what's happening underneath.</p>
+<h2>The model vs. the tool</h2>
+<p>It helps to think of this in two layers:</p>
+<ul>
+<li><strong>The AI model</strong> is the underlying engine — trained on huge amounts of data to recognize patterns, generate text, or generate images. Examples of models include GPT, Gemini, and Claude.</li>
+<li><strong>The AI tool</strong> is the product built around that model — a chat window, a mobile app, a plugin inside your word processor — that makes the model easy to actually use.</li>
+</ul>
+<p>The same underlying model can power many different tools, the same way one car engine could be installed in several different car models.</p>
+<div class="fig">
+<div class="art"><svg aria-label="One AI model can power many different tools — writing apps, image generators, chat assistants, and browser extensions." role="img" height="120" viewbox="0 0 260 120" width="260"><rect fill="#EFF1F6" height="120" width="260"></rect><rect fill="#1A2238" height="40" rx="6" width="70" x="20" y="40"></rect><text fill="#fff" font-family="sans-serif" font-size="11" text-anchor="middle" x="55" y="65">Model</text><path d="M92 60h30" marker-end="url(#a)" stroke="#B7BEDA" stroke-width="2"></path><rect fill="none" height="30" rx="6" stroke="#00A896" stroke-width="2" width="46" x="124" y="20"></rect><rect fill="none" height="30" rx="6" stroke="#00A896" stroke-width="2" width="46" x="124" y="55"></rect><rect fill="none" height="20" rx="6" stroke="#00A896" stroke-width="2" width="46" x="124" y="90"></rect><rect fill="none" height="30" rx="6" stroke="#E8A33D" stroke-width="2" width="50" x="190" y="20"></rect><rect fill="none" height="30" rx="6" stroke="#E8A33D" stroke-width="2" width="50" x="190" y="55"></rect></svg></div>
+<figcaption>One AI model can power many different tools — writing apps, image generators, chat assistants, and browser extensions.</figcaption>
+</div>
+<h2>Common categories of AI tools</h2>
+<table class="compare">
+<thead><tr><th>Category</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td>Chat assistants</td><td>Answer questions, write text, explain concepts, help with tasks in a conversation</td></tr>
+<tr><td>Image generators</td><td>Create original images from a written description</td></tr>
+<tr><td>Writing assistants</td><td>Improve grammar, tone, and clarity in existing text</td></tr>
+<tr><td>Coding assistants</td><td>Suggest, explain, or debug code inside a programmer's editor</td></tr>
+<tr><td>Transcription &amp; summarizing tools</td><td>Turn audio into text, or condense long documents into summaries</td></tr>
+<tr><td>Productivity add-ons</td><td>AI features built into apps you already use, like email or spreadsheets</td></tr>
+</tbody>
+</table>
+<h2>Why this distinction matters for you</h2>
+<p>Understanding that tools are built on top of models explains a few things beginners often find confusing:</p>
+<ul>
+<li>Why two different apps can give surprisingly similar answers — they may be built on the same or similar underlying model</li>
+<li>Why a tool can suddenly get "smarter" overnight — the company updated the model behind it</li>
+<li>Why some tools cost money even though "AI" sounds like it should be free — running the underlying model is expensive, and tools charge to cover that cost</li>
+</ul>
+<div class="callout"><strong>Rule of thumb:</strong> if you're choosing between AI products, you're really choosing a tool — its interface, price, and specific features — since several tools may share very similar underlying models.</div>
+</div>
+</article><section class="related">
+<div class="wrap narrow">
+<h2 style="font-size:1.3rem;">Keep reading</h2>
+<div class="grid-2">
+<a class="card" href="#types-of-ai-tools" style="text-decoration:none;"><h3>Types of AI Tools →</h3><p>A more detailed map of tool categories and what each is best at.</p></a>
+<a class="card" href="#how-to-choose-ai-tool" style="text-decoration:none;"><h3>How to Choose an AI Tool →</h3><p>A simple framework for picking the right one for you.</p></a>
+</div>
+</div>
+</section></div></section>
+<section class="page-section" id="page-how-ai-works"><div><div class="post-hero">
+<div class="wrap post-hero-inner">
+<span class="eyebrow">03 · Fundamentals</span>
+<h1>How AI Works (Beginner-Friendly)</h1>
+<p class="dek">No math, no jargon — just the actual idea behind how machines learn from data.</p>
+<p class="post-meta">AI CLARITY LAB · FUNDAMENTALS SERIES</p>
+</div>
+</div><article class="post">
+<div class="wrap narrow">
+<p class="breadcrumb"><a href="#home">Home</a> / <a href="#home">Blog</a> / How AI works</p>
+<p>"How does AI actually work" is a question that scares people off because the real answer involves math most of us don't want to touch. So let's skip that part. Underneath almost every AI tool you've used is a technique called <strong>machine learning</strong> — and the idea behind it is simpler than it sounds. Here's roughly what happens, in order.</p>
+<h2>Step 1: Training data</h2>
+<p>Everything starts with data — text, images, audio, or numbers, usually in enormous quantities. A language model might be trained on a large portion of publicly available text on the internet; an image recognition system might be trained on millions of labeled photos.</p>
+<h2>Step 2: The neural network</h2>
+<p>The data is fed into a structure called a <span class="term">neural network</span>, loosely inspired by how neurons connect in a brain. It's made of layers of simple mathematical units that each look for small patterns — an early layer in an image model might detect edges, a later layer might combine those edges into shapes like "eye" or "wheel."</p>
+<div class="fig">
+<div class="art"><svg aria-label="Data enters on the left, passes through connected layers that detect increasingly complex patterns, and produces one output on the right." role="img" height="140" viewbox="0 0 280 140" width="280"><rect fill="#EFF1F6" height="140" width="280"></rect>
+<g fill="#00A896"><circle cx="30" cy="40" r="7"></circle><circle cx="30" cy="70" r="7"></circle><circle cx="30" cy="100" r="7"></circle></g>
+<g fill="#E8A33D"><circle cx="110" cy="30" r="7"></circle><circle cx="110" cy="55" r="7"></circle><circle cx="110" cy="85" r="7"></circle><circle cx="110" cy="110" r="7"></circle></g>
+<g fill="#E8A33D"><circle cx="190" cy="45" r="7"></circle><circle cx="190" cy="75" r="7"></circle><circle cx="190" cy="105" r="7"></circle></g>
+<circle cx="250" cy="70" fill="#1A2238" r="8"></circle>
+<g stroke="#C7CCDC" stroke-width="1">
+<line x1="30" x2="110" y1="40" y2="30"></line><line x1="30" x2="110" y1="40" y2="55"></line><line x1="30" x2="110" y1="70" y2="55"></line><line x1="30" x2="110" y1="70" y2="85"></line><line x1="30" x2="110" y1="100" y2="85"></line><line x1="30" x2="110" y1="100" y2="110"></line>
+<line x1="110" x2="190" y1="30" y2="45"></line><line x1="110" x2="190" y1="55" y2="45"></line><line x1="110" x2="190" y1="85" y2="75"></line><line x1="110" x2="190" y1="110" y2="105"></line>
+<line x1="190" x2="250" y1="45" y2="70"></line><line x1="190" x2="250" y1="75" y2="70"></line><line x1="190" x2="250" y1="105" y2="70"></line>
+</g>
+</svg></div>
+<figcaption>Data enters on the left, passes through connected layers that detect increasingly complex patterns, and produces one output on the right.</figcaption>
+</div>
+<h2>Step 3: Learning by trial and error</h2>
+<p>At first, the network's guesses are essentially random. Every time it makes a prediction, it's compared against the correct answer, and the connections inside the network are adjusted very slightly to make that mistake less likely next time. Repeated across millions or billions of examples, the network gradually gets better — this adjustment process is what "training" actually means.</p>
+<h2>Step 4: Using the trained model</h2>
+<p>Once training is done, the result is a model with settings ("parameters") tuned by all that practice. When you type a question into a chatbot, it isn't looking up an answer in a database — it's using those learned patterns to predict, piece by piece, what a good response looks like.</p>
+<div class="callout"><strong>Key idea:</strong> an AI model doesn't "know" facts the way a person does — it has learned statistical patterns from its training data. That's why it can be extremely capable and still sometimes confidently wrong.</div>
+<h2>Why this explains some common AI quirks</h2>
+<ul>
+<li><strong>AI can be confidently wrong ("hallucinate"):</strong> because it's predicting plausible-sounding output, not looking up verified facts</li>
+<li><strong>AI reflects patterns in its training data:</strong> including any biases present in that data</li>
+<li><strong>AI improves with better data and more training,</strong> which is why models are regularly updated</li>
+</ul>
+</div>
+</article><section class="related">
+<div class="wrap narrow">
+<h2 style="font-size:1.3rem;">Keep reading</h2>
+<div class="grid-2">
+<a class="card" href="#benefits-of-ai" style="text-decoration:none;"><h3>Benefits of AI →</h3><p>What this technology is genuinely good for.</p></a>
+<a class="card" href="#is-ai-safe" style="text-decoration:none;"><h3>Is AI Safe? →</h3><p>How these quirks translate into real risks — and how to manage them.</p></a>
+</div>
+</div>
+</section></div></section>
+<section class="page-section" id="page-benefits-of-ai"><div><div class="post-hero">
+<div class="wrap post-hero-inner">
+<span class="eyebrow">04 · Fundamentals</span>
+<h1>Benefits of AI</h1>
+<p class="dek">Setting the hype aside — here's what AI is genuinely useful for right now.</p>
+<p class="post-meta">AI CLARITY LAB · FUNDAMENTALS SERIES</p>
+</div>
+</div><article class="post">
+<div class="wrap narrow">
+<p class="breadcrumb"><a href="#home">Home</a> / <a href="#home">Blog</a> / Benefits of AI</p>
+<p>I'm not going to tell you AI changes everything, because it doesn't — and a lot of "AI will transform X" content is just noise. What follows are the benefits that actually hold up when you use these tools day to day, not speculation about where things might go in five years.</p>
+<h2>1. It saves significant time on repetitive tasks</h2>
+<p>Drafting a first version of an email, summarizing a long document, sorting through data, or transcribing a meeting — tasks that once took real effort can now take seconds, leaving more time for the parts of a job that need human judgment.</p>
+<h2>2. It makes expert-level help more accessible</h2>
+<p>A chatbot can explain a legal term, walk through a coding error, or help draft a resume at any hour, for free or at low cost — help that used to require booking time with a specialist.</p>
+<h2>3. It improves accuracy in specific, well-defined tasks</h2>
+<p>In areas like spam detection, fraud detection, and medical image analysis, AI systems trained on huge datasets can catch patterns humans might miss, especially at a scale no team of people could review manually.</p>
+<h2>4. It personalizes experiences</h2>
+<p>Recommendation systems on streaming and shopping platforms use AI to learn your preferences and surface things more relevant to you, rather than showing everyone the same generic list.</p>
+<h2>5. It supports accessibility</h2>
+<p>Real-time captioning, text-to-speech, and translation tools built on AI make content more usable for people with hearing, vision, or language barriers than most tools could manage before.</p>
+<div class="fig">
+<div class="art"><svg aria-label="Where AI is applied to well-scoped, repetitive, or data-heavy tasks, the time and accuracy gains tend to be the largest and most consistent." role="img" height="130" viewbox="0 0 260 130" width="260"><rect fill="#EFF1F6" height="130" width="260"></rect>
+<rect fill="#00A896" height="40" width="30" x="20" y="70"></rect><rect fill="#00A896" height="60" width="30" x="65" y="50"></rect><rect fill="#00A896" height="80" width="30" x="110" y="30"></rect><rect fill="#E8A33D" height="55" width="30" x="155" y="55"></rect><rect fill="#E8A33D" height="90" width="30" x="200" y="20"></rect>
+</svg></div>
+<figcaption>Where AI is applied to well-scoped, repetitive, or data-heavy tasks, the time and accuracy gains tend to be the largest and most consistent.</figcaption>
+</div>
+<h2>Where AI is not automatically a benefit</h2>
+<p>To keep this honest: AI is not a substitute for judgment in high-stakes decisions, it can be wrong confidently, and using it for tasks needing verified facts without double-checking can backfire. Benefits above are real, but they apply best when a person still reviews the output.</p>
+<div class="callout"><strong>Bottom line:</strong> AI's clearest wins are speed, accessibility, and pattern-spotting at scale — not replacing human judgment entirely.</div>
+</div>
+</article><section class="related">
+<div class="wrap narrow">
+<h2 style="font-size:1.3rem;">Keep reading</h2>
+<div class="grid-2">
+<a class="card" href="#types-of-ai-tools" style="text-decoration:none;"><h3>Types of AI Tools →</h3><p>See the specific tool categories that deliver these benefits.</p></a>
+<a class="card" href="#is-ai-safe" style="text-decoration:none;"><h3>Is AI Safe? →</h3><p>The honest flip side: real risks to be aware of.</p></a>
+</div>
+</div>
+</section></div></section>
+<section class="page-section" id="page-types-of-ai-tools"><div><div class="post-hero">
+<div class="wrap post-hero-inner">
+<span class="eyebrow">05 · Practical</span>
+<h1>Types of AI Tools</h1>
+<p class="dek">A map of the AI tool landscape, organized by what each type is actually built to do.</p>
+<p class="post-meta">AI CLARITY LAB · PRACTICAL GUIDES</p>
+</div>
+</div><article class="post">
+<div class="wrap narrow">
+<p class="breadcrumb"><a href="#home">Home</a> / <a href="#home">Blog</a> / Types of AI tools</p>
+<p>"AI tool" is one of those phrases that covers so much ground it stops meaning anything specific. A chatbot and a coding assistant and an image generator are all "AI tools," but they're built for completely different jobs. Breaking them into categories makes it a lot easier to figure out which one you actually need.</p>
+<div class="fig">
+<div class="art"><svg aria-label="Icon grid showing seven categories of AI tools: chat, image, writing, code, audio, research, and productivity add-ons" height="130" role="img" viewbox="0 0 280 130" width="280"><rect fill="#EFF1F6" height="130" width="280"></rect>
+<g stroke="#B7BEDA" stroke-width="1"></g>
+<rect fill="none" height="34" rx="7" stroke="#00A896" stroke-width="2" width="34" x="16" y="20"></rect><circle cx="33" cy="37" fill="#00A896" r="4"></circle>
+<rect fill="none" height="34" rx="7" stroke="#E8A33D" stroke-width="2" width="34" x="62" y="20"></rect><path d="M72 46l6-14 6 14" fill="none" stroke="#E8A33D" stroke-width="2"></path>
+<rect fill="none" height="34" rx="7" stroke="#1A2238" stroke-width="2" width="34" x="108" y="20"></rect><path d="M117 30h16M117 37h16M117 44h10" stroke="#1A2238" stroke-width="1.6"></path>
+<rect fill="none" height="34" rx="7" stroke="#00A896" stroke-width="2" width="34" x="154" y="20"></rect><path d="M164 30l-6 7 6 7M180 30l6 7-6 7" fill="none" stroke="#00A896" stroke-width="2"></path>
+<rect fill="none" height="34" rx="7" stroke="#E8A33D" stroke-width="2" width="34" x="200" y="20"></rect><rect fill="#E8A33D" height="14" width="4" x="212" y="30"></rect><rect fill="#E8A33D" height="10" width="4" x="220" y="34"></rect><rect fill="#E8A33D" height="18" width="4" x="204" y="26"></rect>
+<rect fill="none" height="34" rx="7" stroke="#1A2238" stroke-width="2" width="34" x="246" y="20"></rect><circle cx="263" cy="37" fill="none" r="8" stroke="#1A2238" stroke-width="2"></circle>
+<rect fill="none" height="30" rx="7" stroke="#00A896" stroke-width="2" width="34" x="39" y="76"></rect><rect fill="#00A896" height="4" width="18" x="47" y="88"></rect><rect fill="#00A896" height="4" width="14" x="47" y="95"></rect>
+<rect fill="none" height="30" rx="7" stroke="#E8A33D" stroke-width="2" width="34" x="85" y="76"></rect><path d="M95 100l6-16 6 16" fill="none" stroke="#E8A33D" stroke-width="2"></path>
+</svg></div>
+<figcaption>Seven common categories of AI tools — pick the one that matches your task before comparing specific products within it.</figcaption>
+</div>
+<h2>1. Conversational AI (chatbots and assistants)</h2>
+<p>Tools like ChatGPT, Claude, and Gemini that hold a conversation, answer questions, write and edit text, brainstorm ideas, and help with research. This is the broadest and most flexible category — a good starting point for most beginners.</p>
+<h2>2. Image generation tools</h2>
+<p>Tools that create original images from a written description ("a watercolor painting of a mountain at sunset"). Used for illustrations, concept art, marketing visuals, and design mockups.</p>
+<h2>3. Writing and editing assistants</h2>
+<p>More focused than a general chatbot — these tools specialize in checking grammar, adjusting tone, and improving clarity in text you've already written, often as a browser extension or plugin.</p>
+<h2>4. Coding assistants</h2>
+<p>Built into code editors, these tools suggest code as a developer types, explain what existing code does, and help find and fix bugs.</p>
+<h2>5. Audio &amp; transcription tools</h2>
+<p>Tools that convert speech to text (or text to natural-sounding speech), useful for meeting notes, subtitles, and accessibility.</p>
+<h2>6. Research &amp; summarization tools</h2>
+<p>Tools designed to condense long documents, articles, or reports into shorter summaries, or to search and synthesize information from multiple sources at once.</p>
+<h2>7. Productivity add-ons inside existing apps</h2>
+<p>AI features built directly into tools you may already use — email drafting suggestions, spreadsheet formula help, or slide design suggestions inside office software.</p>
+<table class="compare">
+<thead><tr><th>Type</th><th>Best for</th></tr></thead>
+<tbody>
+<tr><td>Conversational AI</td><td>General questions, writing, brainstorming, learning</td></tr>
+<tr><td>Image generation</td><td>Original visuals, design concepts, illustrations</td></tr>
+<tr><td>Writing assistants</td><td>Polishing text you've already drafted</td></tr>
+<tr><td>Coding assistants</td><td>Writing and debugging code faster</td></tr>
+<tr><td>Audio &amp; transcription</td><td>Meeting notes, subtitles, accessibility</td></tr>
+<tr><td>Research &amp; summarization</td><td>Digesting long documents quickly</td></tr>
+<tr><td>Productivity add-ons</td><td>Speeding up tasks inside apps you already use</td></tr>
+</tbody>
+</table>
+<div class="callout"><strong>Not sure which type you need?</strong> If your task is broad or you're just exploring, start with a general conversational AI tool — it can handle a surprising range of the categories above reasonably well.</div>
+</div>
+</article><section class="related">
+<div class="wrap narrow">
+<h2 style="font-size:1.3rem;">Keep reading</h2>
+<div class="grid-2">
+<a class="card" href="#how-to-choose-ai-tool" style="text-decoration:none;"><h3>How to Choose an AI Tool →</h3><p>Turn this map into an actual decision.</p></a>
+<a class="card" href="#best-ai-tools" style="text-decoration:none;"><h3>Best AI Tools (Overview) →</h3><p>See well-known tools in each category.</p></a>
+</div>
+</div>
+</section></div></section>
+<section class="page-section" id="page-how-to-choose-ai-tool"><div><div class="post-hero">
+<div class="wrap post-hero-inner">
+<span class="eyebrow">06 · Practical</span>
+<h1>How to Choose an AI Tool</h1>
+<p class="dek">A simple, five-step framework to cut through the noise and pick the right tool for your actual task.</p>
+<p class="post-meta">AI CLARITY LAB · PRACTICAL GUIDES</p>
+</div>
+</div><article class="post">
+<div class="wrap narrow">
+<p class="breadcrumb"><a href="#home">Home</a> / <a href="#home">Blog</a> / How to choose an AI tool</p>
+<p>Every week there seems to be a new "must-try" AI tool, and honestly, trying to keep up with all of them is a losing game. What actually works is having a simple process for picking one when you need it. Here's the process I use.</p>
+<h2>Step 1: Define the exact task, not the general category</h2>
+<p>"I want an AI tool" is too broad. "I want something that can draft social media captions from a product description" is specific enough to actually shop for. Write your task down in one sentence before looking at anything.</p>
+<h2>Step 2: Match the task to a tool type</h2>
+<p>Use the categories from <a href="#types-of-ai-tools">Types of AI Tools</a> to narrow your search — writing task, image task, coding task, and so on. This alone eliminates most irrelevant options.</p>
+<h2>Step 3: Check the free tier before paying for anything</h2>
+<p>Most major AI tools offer a usable free version. Test it against your actual task first — see <a href="#free-vs-paid-ai-tools">Free vs Paid AI Tools</a> for what typically separates the two tiers.</p>
+<h2>Step 4: Check privacy and data handling</h2>
+<p>Before feeding sensitive information into any AI tool, check its privacy policy for two things: whether your inputs are used to train future models, and whether you can opt out or delete your data. This matters most for business, medical, or personal information.</p>
+<h2>Step 5: Run a small real test, not a toy example</h2>
+<p>Give the tool a real piece of your actual work — a real email, a real image brief, a real snippet of code — rather than a generic demo prompt. This is the fastest way to see whether it genuinely fits your workflow.</p>
+<div class="fig">
+<div class="art"><svg aria-label="Work through the steps in order — each one narrows the field before you spend real time or money." role="img" height="120" viewbox="0 0 260 120" width="260"><rect fill="#EFF1F6" height="120" width="260"></rect>
+<circle cx="40" cy="60" fill="none" r="18" stroke="#00A896" stroke-width="3"></circle><text fill="#00A896" font-family="sans-serif" font-size="14" text-anchor="middle" x="40" y="65">1</text>
+<line stroke="#B7BEDA" stroke-width="2" x1="60" x2="90" y1="60" y2="60"></line>
+<circle cx="110" cy="60" fill="none" r="18" stroke="#00A896" stroke-width="3"></circle><text fill="#00A896" font-family="sans-serif" font-size="14" text-anchor="middle" x="110" y="65">2</text>
+<line stroke="#B7BEDA" stroke-width="2" x1="130" x2="160" y1="60" y2="60"></line>
+<circle cx="180" cy="60" fill="none" r="18" stroke="#E8A33D" stroke-width="3"></circle><text fill="#E8A33D" font-family="sans-serif" font-size="14" text-anchor="middle" x="180" y="65">3</text>
+<line stroke="#B7BEDA" stroke-width="2" x1="200" x2="222" y1="60" y2="60"></line>
+<circle cx="232" cy="60" fill="#1A2238" r="14"></circle>
+</svg></div>
+<figcaption>Work through the steps in order — each one narrows the field before you spend real time or money.</figcaption>
+</div>
+<h2>A quick checklist</h2>
+<ul>
+<li>Have I written my exact task in one clear sentence?</li>
+<li>Have I matched it to the right tool category?</li>
+<li>Have I tested the free tier on a real example?</li>
+<li>Have I checked how my data is used and stored?</li>
+<li>Would I be comfortable relying on this tool weekly, not just once?</li>
+</ul>
+<div class="callout"><strong>One more thing:</strong> it's fine to use more than one AI tool. Many people use a general chatbot for most tasks and a specialized tool for the one thing they do often.</div>
+</div>
+</article><section class="related">
+<div class="wrap narrow">
+<h2 style="font-size:1.3rem;">Keep reading</h2>
+<div class="grid-2">
+<a class="card" href="#free-vs-paid-ai-tools" style="text-decoration:none;"><h3>Free vs Paid AI Tools →</h3><p>Know what you're actually paying for before you upgrade.</p></a>
+<a class="card" href="#is-ai-safe" style="text-decoration:none;"><h3>Is AI Safe? →</h3><p>A deeper look at the privacy question from Step 4.</p></a>
+</div>
+</div>
+</section></div></section>
+<section class="page-section" id="page-is-ai-safe"><div><div class="post-hero">
+<div class="wrap post-hero-inner">
+<span class="eyebrow">07 · Safety</span>
+<h1>Is AI Safe?</h1>
+<p class="dek">Not a scare piece, not a sales pitch — a realistic look at what can actually go wrong, and how to protect yourself.</p>
+<p class="post-meta">AI CLARITY LAB · SAFETY &amp; TRUST</p>
+</div>
+</div><article class="post">
+<div class="wrap narrow">
+<p class="breadcrumb"><a href="#home">Home</a> / <a href="#home">Blog</a> / Is AI safe?</p>
+<p>People tend to land on one of two extremes here — either "AI is totally fine, don't worry about it" or "AI is dangerous, avoid it." Neither is quite right. For everyday use, AI is generally safe, but it comes with specific risks worth actually understanding instead of hand-waving away. Let's go through them one at a time.</p>
+<div class="fig">
+<div class="art"><svg aria-label="A shield icon with a checkmark, representing safe and protected AI use" height="130" role="img" viewbox="0 0 260 130" width="260"><rect fill="#EFF1F6" height="130" width="260"></rect>
+<path d="M130 18l42 16v26c0 28-19 42-42 48-23-6-42-20-42-48V34l42-16z" fill="none" stroke="#1A2238" stroke-width="2.4"></path>
+<path d="M112 62l14 14 24-28" fill="none" stroke="#00A896" stroke-width="3"></path>
+<circle cx="60" cy="30" fill="none" r="6" stroke="#E8A33D" stroke-width="1.6"></circle>
+<circle cx="205" cy="98" fill="none" r="6" stroke="#E8A33D" stroke-width="1.6"></circle>
+<circle cx="212" cy="30" fill="none" r="4" stroke="#B7BEDA" stroke-width="1.4"></circle>
+</svg></div>
+<figcaption>AI is generally safe for everyday use once you understand its specific risks — accuracy, privacy, and bias — and take simple steps to guard against each.</figcaption>
+</div>
+<h2>Risk 1: Confidently wrong answers ("hallucinations")</h2>
+<p>AI chatbots sometimes produce answers that sound entirely plausible but are factually incorrect — inventing a statistic, a quote, or a source that doesn't exist. This happens because the model is predicting likely-sounding text, not retrieving verified facts.</p>
+<p><strong>Protect yourself:</strong> verify anything important — dates, statistics, legal or medical claims, citations — against a trusted independent source before relying on it.</p>
+<h2>Risk 2: Privacy and data handling</h2>
+<p>What you type into an AI tool may be stored, and in some cases used to improve future versions of the model, depending on the tool's settings and privacy policy.</p>
+<p><strong>Protect yourself:</strong> avoid entering sensitive personal, medical, financial, or confidential business information unless you've checked the tool's privacy settings, and use any available "don't use my data for training" option.</p>
+<h2>Risk 3: Bias in outputs</h2>
+<p>Because AI systems learn from existing data, they can reproduce or amplify biases present in that data — for example, in hiring-related tools or image generation.</p>
+<p><strong>Protect yourself:</strong> treat AI output as a draft or a starting point in sensitive contexts (hiring, lending, legal decisions), not a final, unbiased judgment.</p>
+<h2>Risk 4: Misinformation and deepfakes</h2>
+<p>AI-generated text, images, audio, and video can be used to create convincing fake content, which has real implications for scams and misinformation.</p>
+<p><strong>Protect yourself:</strong> be skeptical of unexpected or emotionally charged media, especially involving requests for money or urgent action, and verify through a second, independent channel.</p>
+<h2>Risk 5: Over-reliance</h2>
+<p>Leaning on AI for every task without checking its work, or without maintaining your own underlying skills, can create risk over time — especially in professional or academic contexts with accuracy or integrity requirements.</p>
+<p><strong>Protect yourself:</strong> use AI to speed up work you understand, not to replace understanding you don't have.</p>
+<div class="callout"><strong>The realistic takeaway:</strong> AI tools from reputable providers are safe for typical daily use — writing, learning, brainstorming — as long as you verify important facts and stay thoughtful about what data you share.</div>
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<details><summary>Can AI chatbots be wrong?</summary><p>Yes. AI chatbots can produce confident, plausible-sounding answers that are factually incorrect. Always verify important facts from a reliable source.</p></details>
+<details><summary>Is it safe to share personal information with an AI tool?</summary><p>Avoid sharing sensitive personal, medical, financial, or confidential business information unless you've checked the tool's privacy policy and are comfortable with how your data may be stored or used.</p></details>
+</div>
+</div>
+</article><section class="related">
+<div class="wrap narrow">
+<h2 style="font-size:1.3rem;">Keep reading</h2>
+<div class="grid-2">
+<a class="card" href="#how-to-choose-ai-tool" style="text-decoration:none;"><h3>How to Choose an AI Tool →</h3><p>Build these safety checks into how you pick a tool.</p></a>
+<a class="card" href="#ai-glossary" style="text-decoration:none;"><h3>AI Glossary →</h3><p>Look up any term used in this article.</p></a>
+</div>
+</div>
+</section></div></section>
+<section class="page-section" id="page-free-vs-paid-ai-tools"><div><div class="post-hero">
+<div class="wrap post-hero-inner">
+<span class="eyebrow">08 · Practical</span>
+<h1>Free vs Paid AI Tools</h1>
+<p class="dek">What you actually get for upgrading — and when the free tier is genuinely enough.</p>
+<p class="post-meta">AI CLARITY LAB · PRACTICAL GUIDES</p>
+</div>
+</div><article class="post">
+<div class="wrap narrow">
+<p class="breadcrumb"><a href="#home">Home</a> / <a href="#home">Blog</a> / Free vs paid AI tools</p>
+<p>I get asked this a lot: "is it worth paying for ChatGPT / Claude / whatever?" The honest answer is it depends how much you actually use it. Most of these tools run on a freemium setup — a genuinely usable free tier, and a paid tier that removes the annoying limits. Here's what actually changes between the two.</p>
+<div class="fig">
+<div class="art"><svg aria-label="Two scale pans balancing a free tier icon against a paid tier icon with a crown" height="130" role="img" viewbox="0 0 260 130" width="260"><rect fill="#EFF1F6" height="130" width="260"></rect>
+<line stroke="#B7BEDA" stroke-width="2" x1="130" x2="130" y1="20" y2="95"></line>
+<line stroke="#B7BEDA" stroke-width="2" x1="55" x2="205" y1="40" y2="40"></line>
+<line stroke="#B7BEDA" stroke-width="1.6" x1="55" x2="55" y1="40" y2="60"></line>
+<line stroke="#B7BEDA" stroke-width="1.6" x1="205" x2="205" y1="40" y2="60"></line>
+<circle cx="55" cy="72" fill="none" r="20" stroke="#00A896" stroke-width="2"></circle>
+<circle cx="205" cy="72" fill="none" r="20" stroke="#E8A33D" stroke-width="2"></circle>
+<path d="M197 68l4 6 10-12" fill="none" stroke="#E8A33D" stroke-width="2"></path>
+<rect fill="#1A2238" height="14" rx="3" width="30" x="115" y="98"></rect>
+</svg></div>
+<figcaption>Free and paid AI tiers balance the same basic model against extra usage limits, speed, and features — the right choice depends on how heavily you use it.</figcaption>
+</div>
+<h2>What free tiers usually include</h2>
+<ul>
+<li>Access to a capable, general-purpose AI model</li>
+<li>A daily or monthly limit on how many messages or generations you can make</li>
+<li>Standard response speed (may slow down during high demand)</li>
+<li>Core features only — often without the newest or most advanced model version</li>
+</ul>
+<h2>What paid tiers usually add</h2>
+<ul>
+<li>Higher or unlimited usage limits</li>
+<li>Access to the provider's most capable/latest models</li>
+<li>Faster, more reliable responses, even during peak times</li>
+<li>Extra features: larger file uploads, longer memory of your conversation, more customization</li>
+<li>Sometimes, stronger data/privacy controls aimed at business use</li>
+</ul>
+<table class="compare">
+<thead><tr><th></th><th>Free tier</th><th>Paid tier</th></tr></thead>
+<tbody>
+<tr><td>Cost</td><td>$0</td><td>Typically a monthly subscription</td></tr>
+<tr><td>Usage limits</td><td>Capped (daily/monthly)</td><td>Higher or unlimited</td></tr>
+<tr><td>Model quality</td><td>Good, often slightly behind latest</td><td>Access to newest, most capable models</td></tr>
+<tr><td>Speed</td><td>Standard, can slow at peak times</td><td>Priority / faster</td></tr>
+<tr><td>Best for</td><td>Occasional or exploratory use</td><td>Daily, heavy, or professional use</td></tr>
+</tbody>
+</table>
+<h2>When the free tier is genuinely enough</h2>
+<p>If you use AI occasionally — a few questions a week, light writing help, casual exploration — most free tiers cover that comfortably. There's rarely a reason to pay before you've hit an actual limit.</p>
+<h2>When it's worth paying</h2>
+<p>Upgrading tends to make sense once you notice a real friction point: you're regularly hitting usage limits, you need the most capable model for complex or professional work, or the extra features (bigger uploads, longer memory) solve a problem you actually have.</p>
+<div class="callout"><strong>Simple rule:</strong> start free, and only upgrade once a specific limit is actually getting in your way — not because a paid plan sounds more "serious."</div>
+<h2>A note on "free" AI tools with no clear business model</h2>
+<p>Be cautious of AI tools that are entirely free with no visible paid tier and unclear ownership — check who runs the tool and how they make money before sharing anything sensitive, since data collection can sometimes be the actual product.</p>
+</div>
+</article><section class="related">
+<div class="wrap narrow">
+<h2 style="font-size:1.3rem;">Keep reading</h2>
+<div class="grid-2">
+<a class="card" href="#best-ai-tools" style="text-decoration:none;"><h3>Best AI Tools (Overview) →</h3><p>See well-known options and their free/paid structure.</p></a>
+<a class="card" href="#how-to-choose-ai-tool" style="text-decoration:none;"><h3>How to Choose an AI Tool →</h3><p>The full decision framework, cost included.</p></a>
+</div>
+</div>
+</section></div></section>
+<section class="page-section" id="page-ai-glossary"><div><div class="post-hero">
+<div class="wrap post-hero-inner">
+<span class="eyebrow">09 · Reference</span>
+<h1>AI Glossary</h1>
+<p class="dek">Common AI terms, defined in plain language, in the order a beginner is likely to run into them.</p>
+<p class="post-meta">AI CLARITY LAB · REFERENCE</p>
+</div>
+</div><article class="post">
+<div class="wrap narrow">
+<p class="breadcrumb"><a href="#home">Home</a> / <a href="#home">Blog</a> / AI glossary</p>
+<p>I keep this page open in a tab, honestly. It's not meant to be read top to bottom — just bookmark it and come back whenever a term trips you up.</p>
+<div class="fig">
+<div class="art"><svg aria-label="An open book icon representing a glossary of AI terms" height="120" role="img" viewbox="0 0 260 120" width="260"><rect fill="#EFF1F6" height="120" width="260"></rect>
+<path d="M130 26c-16-10-40-10-56 0v62c16-8 40-8 56 2" fill="none" stroke="#1A2238" stroke-width="2"></path>
+<path d="M130 26c16-10 40-10 56 0v62c-16-8-40-8-56 2" fill="none" stroke="#1A2238" stroke-width="2"></path>
+<line stroke="#00A896" stroke-width="1.6" x1="86" x2="112" y1="46" y2="42"></line>
+<line stroke="#00A896" stroke-width="1.6" x1="86" x2="112" y1="58" y2="54"></line>
+<line stroke="#E8A33D" stroke-width="1.6" x1="148" x2="174" y1="42" y2="46"></line>
+<line stroke="#E8A33D" stroke-width="1.6" x1="148" x2="174" y1="54" y2="58"></line>
+</svg></div>
+<figcaption>A quick-reference glossary — bookmark it and jump back whenever an AI term trips you up mid-article.</figcaption>
+</div>
+<dl class="glossary-list">
+<div class="glossary-term"><dt>Artificial Intelligence (AI)</dt><dd>Technology that lets computers perform tasks that normally need human thinking, by learning from data.</dd></div>
+<div class="glossary-term"><dt>Machine Learning (ML)</dt><dd>The main technique used to build modern AI — a system learns patterns from examples instead of following rules written by a programmer.</dd></div>
+<div class="glossary-term"><dt>Neural Network</dt><dd>A structure of connected layers, loosely inspired by the brain, used to process data and learn patterns in most modern AI systems.</dd></div>
+<div class="glossary-term"><dt>Large Language Model (LLM)</dt><dd>An AI model trained on huge amounts of text, able to understand and generate human-like language. ChatGPT, Claude, and Gemini are all built on LLMs.</dd></div>
+<div class="glossary-term"><dt>Training Data</dt><dd>The large collection of examples (text, images, etc.) an AI model learns from before it's ready to use.</dd></div>
+<div class="glossary-term"><dt>Prompt</dt><dd>The instruction or question you type into an AI tool. The quality of your prompt strongly affects the quality of the response.</dd></div>
+<div class="glossary-term"><dt>Hallucination</dt><dd>When an AI system generates an answer that sounds confident and plausible but is actually incorrect or made up.</dd></div>
+<div class="glossary-term"><dt>Generative AI</dt><dd>AI that creates new content — text, images, audio, or video — rather than just analyzing or classifying existing content.</dd></div>
+<div class="glossary-term"><dt>Chatbot</dt><dd>An AI tool designed to hold a text (or voice) conversation with a user, answering questions and completing tasks.</dd></div>
+<div class="glossary-term"><dt>Algorithm</dt><dd>A set of steps a computer follows to complete a task or solve a problem; the underlying "recipe" behind any software, including AI.</dd></div>
+<div class="glossary-term"><dt>Bias (in AI)</dt><dd>Unfair or skewed patterns in an AI system's output, usually caused by imbalances or existing biases in its training data.</dd></div>
+<div class="glossary-term"><dt>Natural Language Processing (NLP)</dt><dd>The branch of AI focused specifically on understanding and generating human language.</dd></div>
+<div class="glossary-term"><dt>Model</dt><dd>The trained AI system itself — the result of the training process, before it's wrapped into a usable tool or app.</dd></div>
+<div class="glossary-term"><dt>Fine-tuning</dt><dd>Further training an already-built AI model on a smaller, specific dataset to make it better at a particular task.</dd></div>
+<div class="glossary-term"><dt>API (Application Programming Interface)</dt><dd>A way for developers to connect their own software directly to an AI model, without using its consumer chat interface.</dd></div>
+</dl>
+<div class="callout" style="margin-top:24px;"><strong>Still unsure about a term?</strong> Most of these are explained in more depth in <a href="#how-ai-works">How AI Works</a> and <a href="#what-is-ai">What Is AI?</a></div>
+</div>
+</article><section class="related">
+<div class="wrap narrow">
+<h2 style="font-size:1.3rem;">Keep reading</h2>
+<div class="grid-2">
+<a class="card" href="#how-ai-works" style="text-decoration:none;"><h3>How AI Works →</h3><p>See these terms in context, step by step.</p></a>
+<a class="card" href="#best-ai-tools" style="text-decoration:none;"><h3>Best AI Tools (Overview) →</h3><p>Now put the vocabulary to use.</p></a>
+</div>
+</div>
+</section></div></section>
+<section class="page-section" id="page-best-ai-tools"><div><div class="post-hero">
+<div class="wrap post-hero-inner">
+<span class="eyebrow">10 · Reference</span>
+<h1>Best AI Tools (General Overview)</h1>
+<p class="dek">A category-by-category map of well-known AI tools — not a ranked "best of" list, just a solid starting point.</p>
+<p class="post-meta">AI CLARITY LAB · REFERENCE</p>
+</div>
+</div><article class="post">
+<div class="wrap narrow">
+<p class="breadcrumb"><a href="#home">Home</a> / <a href="#home">Blog</a> / Best AI tools</p>
+<p>People ask me "what's the best AI tool" like there's one right answer, and there isn't — it depends entirely on what you're trying to do. So instead of a ranked list, here's an honest map of the names that were genuinely well-known and widely used as of early 2026. New tools show up constantly, so treat this as a starting point, not gospel.</p>
+<h2>General chat assistants</h2>
+<p>Broad, flexible tools for writing, questions, brainstorming, and research. Well-known examples include <strong>ChatGPT</strong> (OpenAI), <strong>Claude</strong> (Anthropic), and <strong>Gemini</strong> (Google) — each offers a free tier and a paid tier with more capable models and higher usage limits.</p>
+<h2>Image generation</h2>
+<p>Tools that create original images from text descriptions. Widely used names include <strong>Midjourney</strong>, <strong>DALL·E</strong> (built into ChatGPT), and <strong>Adobe Firefly</strong>, which is integrated into Adobe's creative apps.</p>
+<h2>Writing &amp; grammar assistants</h2>
+<p>Focused specifically on improving text you've already written. <strong>Grammarly</strong> is the best-known example, offering grammar, tone, and clarity suggestions as a browser extension or plugin.</p>
+<h2>Coding assistants</h2>
+<p>Built for developers, suggesting and explaining code inside an editor. <strong>GitHub Copilot</strong> is the most widely adopted example, along with AI features built directly into modern code editors.</p>
+<h2>Productivity suites with AI built in</h2>
+<p>Rather than a separate tool, many people first experience AI through features added to software they already use — for example, AI-assisted writing and analysis features inside <strong>Microsoft 365</strong> and <strong>Google Workspace</strong>.</p>
+<div class="fig">
+<div class="art"><svg aria-label="Most beginners only need one general chat assistant plus, at most, one specialized tool for a recurring task." role="img" height="120" viewbox="0 0 260 120" width="260"><rect fill="#EFF1F6" height="120" width="260"></rect>
+<circle cx="50" cy="35" fill="none" r="22" stroke="#00A896" stroke-width="2"></circle>
+<circle cx="130" cy="35" fill="none" r="22" stroke="#E8A33D" stroke-width="2"></circle>
+<circle cx="210" cy="35" fill="none" r="22" stroke="#1A2238" stroke-width="2"></circle>
+<rect fill="#DDE2EC" height="16" rx="8" width="200" x="30" y="80"></rect>
+</svg></div>
+<figcaption>Most beginners only need one general chat assistant plus, at most, one specialized tool for a recurring task.</figcaption>
+</div>
+<h2>How to actually decide</h2>
+<p>Don't try every tool on this page. Instead, revisit <a href="#how-to-choose-ai-tool">How to Choose an AI Tool</a>: pick the category that matches your task, test the free tier of one or two well-known options, and stop there once one of them works.</p>
+<div class="callout"><strong>Keep in mind:</strong> this list reflects tools that were well-established as of early 2026. The AI tool market moves quickly, so it's worth checking current reviews before committing to a paid plan.</div>
+</div>
+</article><section class="related">
+<div class="wrap narrow">
+<h2 style="font-size:1.3rem;">Keep reading</h2>
+<div class="grid-2">
+<a class="card" href="#ai-in-education" style="text-decoration:none;"><h3>Use of AI in Education →</h3><p>See these tools applied to classrooms, tutoring, and studying.</p></a>
+<a class="card" href="#contact" style="text-decoration:none;"><h3>Ask us a question →</h3><p>Can't find what you need? Send us an email.</p></a>
+</div>
+</div>
+</section></div></section>
+<section class="page-section" id="page-ai-in-education"><div><div class="post-hero">
+<div class="wrap post-hero-inner">
+<span class="eyebrow">11 · Applications</span>
+<h1>Use of AI in Education: A Complete, Plain-English Guide</h1>
+<p class="dek">How artificial intelligence is actually being used in schools, colleges, and self-study today — the real benefits, the real risks, and how students and teachers are using it well.</p>
+<p class="post-meta">AI CLARITY LAB · APPLICATIONS SERIES</p>
+</div>
+</div><article class="post">
+<div class="wrap narrow">
+<p class="breadcrumb"><a href="#home">Home</a> / <a href="#blog">Blog</a> / Use of AI in education</p>
+
+<p>Ask any teacher, parent, or student what's changed most about school in the last few years, and the answer is almost always the same: <strong>artificial intelligence in education</strong>. Not in some far-off, sci-fi sense — in the very ordinary sense of students opening a chatbot to help with homework, teachers using AI grading tools to save their weekends, and schools quietly rolling out adaptive learning software that changes based on how each student is doing. This guide covers what AI in education actually looks like right now, the specific tools involved, the genuine benefits, the real risks (academic integrity chief among them), and practical guidance for students, teachers, and parents who want to use these tools well instead of just nervously avoiding them.</p>
+
+<div class="fig">
+<div class="art"><svg aria-label="AI in education spans a graduation cap's worth of use cases: tutoring, grading, lesson planning, accessibility, and administrative work." role="img" height="140" viewbox="0 0 280 140" width="280"><rect fill="#EFF1F6" height="140" width="280"></rect>
+<path d="M140 30l-70 30 70 30 70-30-70-30z" fill="none" stroke="#00A896" stroke-width="2"></path>
+<path d="M85 68v28c0 12 24 22 55 22s55-10 55-22V68" fill="none" stroke="#00A896" stroke-width="2"></path>
+<line stroke="#E8A33D" stroke-width="2" x1="222" x2="222" y1="60" y2="90"></line>
+<circle cx="222" cy="95" fill="#E8A33D" r="4"></circle>
+</svg></div>
+<figcaption>AI in education spans a graduation cap's worth of use cases: tutoring, grading, lesson planning, accessibility, and administrative work.</figcaption>
+</div>
+
+<h2>What does "AI in education" actually mean?</h2>
+<p><strong>AI in education</strong> refers to any use of artificial intelligence tools — chatbots, adaptive software, automated grading systems, AI-powered tutoring platforms — to support teaching, learning, or the administrative work around both. It's a broad umbrella, and it's useful to break it into who's using it and why:</p>
+<ul>
+<li><strong>Students</strong> use AI for tutoring, explaining difficult concepts, practicing a second language, generating practice questions, and getting writing feedback.</li>
+<li><strong>Teachers</strong> use AI for lesson planning, generating quizzes and rubrics, drafting feedback on student work, and handling routine grading.</li>
+<li><strong>Schools and universities</strong> use AI at the institutional level — adaptive learning platforms, plagiarism and AI-detection software, enrollment and scheduling systems, and accessibility tools for students with disabilities.</li>
+</ul>
+<p>None of this is hypothetical or "coming soon." Surveys of teachers and students consistently show that a majority have already used an AI tool for schoolwork in some form, which is exactly why understanding how to use these tools responsibly matters more than debating whether they belong in education at all.</p>
+
+<h2>The main ways AI is used in classrooms today</h2>
+
+<h3>1. Personalized and adaptive learning</h3>
+<p>One of the most genuinely useful applications of AI in education is <strong>adaptive learning</strong> — software that adjusts the difficulty and pacing of material based on how an individual student is performing, in real time. Instead of a class of thirty students all moving through the same worksheet at the same speed, an adaptive learning platform can quietly give a struggling student more practice on fractions while letting a student who's already mastered it move ahead to the next topic. This is one of the clearest cases where AI does something a single human teacher, managing a full classroom, simply can't do at the same scale.</p>
+
+<h3>2. AI tutoring and homework help</h3>
+<p>General AI chat assistants (and education-specific tutoring apps built on top of them) can walk a student through a math problem step by step, explain a concept in a history reading a different way until it clicks, or quiz a student on vocabulary in a new language — all on demand, at 11pm the night before a test, when no human tutor is available. Used well, this looks less like "AI does the homework" and more like a patient study partner who never gets tired of explaining the same concept a third or fourth time.</p>
+
+<h3>3. Grading and feedback assistance</h3>
+<p>Teachers spend an enormous amount of time grading, and AI tools can meaningfully cut that down — particularly for objective assessments (multiple choice, short-answer math) and as a first pass on writing feedback (grammar, structure, clarity) that a teacher then reviews and refines. This doesn't replace a teacher's judgment on the substance of a student's argument, but it can hand back the hours otherwise spent marking spelling and formatting issues.</p>
+
+<h3>4. Lesson planning and content creation</h3>
+<p>Teachers increasingly use AI to draft a first version of a lesson plan, generate practice questions at a specific difficulty level, or create a worksheet aligned to a particular learning objective — then edit it to fit their actual classroom. It's less about AI replacing lesson planning and more about not starting from a completely blank page every time.</p>
+
+<h3>5. Accessibility support</h3>
+<p>For students with disabilities, AI-powered tools can be genuinely transformative: text-to-speech and speech-to-text for students with reading or writing difficulties, real-time captioning for deaf and hard-of-hearing students, and translation tools for English-language learners. This is one of the least talked-about but most impactful uses of AI in education.</p>
+
+<h3>6. Administrative and institutional uses</h3>
+<p>Behind the scenes, schools and universities use AI for tasks like predicting which students may be at risk of falling behind, streamlining enrollment and scheduling, and — controversially — running AI-detection software on submitted assignments (more on why that's imperfect below).</p>
+
+<table class="compare">
+<thead><tr><th>Use case</th><th>Who benefits</th><th>What it actually does</th></tr></thead>
+<tbody>
+<tr><td>Adaptive learning platforms</td><td>Students</td><td>Adjusts difficulty and pace to the individual learner</td></tr>
+<tr><td>AI tutoring / chat assistants</td><td>Students</td><td>Explains concepts, answers questions, on demand</td></tr>
+<tr><td>Automated grading tools</td><td>Teachers</td><td>Speeds up marking objective work and first-pass feedback</td></tr>
+<tr><td>Lesson-planning assistants</td><td>Teachers</td><td>Drafts lesson plans, quizzes, and rubrics</td></tr>
+<tr><td>Text-to-speech / translation</td><td>Students with disabilities, English-language learners</td><td>Removes barriers to accessing material</td></tr>
+<tr><td>AI-detection software</td><td>Institutions</td><td>Flags (imperfectly) text that may be AI-generated</td></tr>
+</tbody>
+</table>
+
+<h2>The real benefits — beyond the hype</h2>
+<p>It's easy for "AI will transform education" to sound like marketing copy, so here's what actually holds up:</p>
+<ul>
+<li><strong>Round-the-clock availability.</strong> A student stuck on a problem at midnight isn't waiting until the next class to get help.</li>
+<li><strong>Individual pacing at scale.</strong> One teacher genuinely cannot give thirty students thirty different paces — adaptive software can approximate it.</li>
+<li><strong>Lower-stakes practice.</strong> Some students who are too anxious to ask a question in front of the class will ask an AI tool the same question without hesitation.</li>
+<li><strong>Time back for teachers.</strong> Less time on repetitive grading and drafting means more time actually teaching and connecting with students.</li>
+<li><strong>Genuine accessibility gains.</strong> For students with disabilities or language barriers, some of these tools remove real, longstanding obstacles.</li>
+</ul>
+
+<div class="callout"><strong>Worth remembering:</strong> the strongest evidence for AI in education is in narrow, specific tasks — adaptive practice, accessibility, drafting — not in some general claim that AI makes students "smarter." Treat sweeping claims with the same skepticism you'd apply anywhere else.</div>
+
+<h2>The real risks and downsides</h2>
+<h3>Academic integrity and over-reliance</h3>
+<p>This is the concern that comes up first in almost every conversation about AI in schools, and it's a legitimate one. There's a real difference between a student using AI to understand a concept versus using it to produce an assignment they submit as entirely their own work. Beyond the honesty question, there's a learning question: if a student always outsources the hard, productive-struggle part of learning to an AI tool, they may finish the assignment without actually building the underlying skill.</p>
+<h3>AI-detection tools are unreliable</h3>
+<p>Many schools have adopted AI-detection software to flag AI-generated writing, but these tools have a well-documented problem: meaningful rates of both false positives (flagging genuinely human-written work, disproportionately affecting non-native English speakers) and false negatives (missing AI-generated text that's been lightly edited). Relying on detection scores alone as proof of misconduct is a shaky foundation, and many schools are shifting toward in-class writing, oral defenses of written work, and clearer process-based assignments instead.</p>
+<h3>Accuracy and "hallucination"</h3>
+<p>AI chat tools can state incorrect information confidently and fluently — a phenomenon often called <span class="term">hallucination</span>. A student using AI as a tutor needs to verify facts, dates, and figures rather than trusting an AI's answer as automatically correct, especially for anything that will appear on a graded assignment.</p>
+<h3>Equity gaps</h3>
+<p>Not every student has equal access to the best AI tools, a reliable device, or home internet — meaning AI in education can widen existing gaps between well-resourced and under-resourced schools and students if access isn't addressed deliberately.</p>
+<h3>Data privacy</h3>
+<p>Education AI tools often process student data, and schools and parents should understand what data a given tool collects, how long it's stored, and whether it's used to train other models, before adopting it widely.</p>
+
+<div class="fig">
+<div class="art"><svg aria-label="Used to build understanding (left), AI in education helps. Used to skip understanding entirely (right), it quietly undermines learning." role="img" height="120" viewbox="0 0 260 120" width="260"><rect fill="#EFF1F6" height="120" width="260"></rect>
+<rect fill="none" height="70" rx="8" stroke="#1A2238" stroke-width="2" width="110" x="15" y="25"></rect>
+<path d="M40 60l15 15 30-30" fill="none" stroke="#00A896" stroke-width="3"></path>
+<rect fill="none" height="70" rx="8" stroke="#1A2238" stroke-width="2" width="110" x="135" y="25"></rect>
+<path d="M160 45l30 30M190 45l-30 30" stroke="#E8A33D" stroke-width="3"></path>
+</svg></div>
+<figcaption>Used to build understanding (left), AI in education helps. Used to skip understanding entirely (right), it quietly undermines learning.</figcaption>
+</div>
+
+<h2>How students can use AI tools responsibly</h2>
+<ul>
+<li><strong>Use it to check your understanding, not replace it.</strong> Try the problem yourself first, then use AI to check your work or explain where you went wrong.</li>
+<li><strong>Ask "why," not just "what."</strong> Instead of asking an AI tool to solve a problem, ask it to explain the steps or the reasoning — that's where the actual learning happens.</li>
+<li><strong>Always check your school's policy.</strong> Rules on AI use vary widely by school, class, and even individual assignment — when in doubt, ask your teacher directly rather than guessing.</li>
+<li><strong>Verify anything factual.</strong> Treat AI-generated facts, quotes, or citations as a draft to be checked, not a finished answer.</li>
+<li><strong>Disclose AI use when asked.</strong> If an assignment requires you to state whether and how you used AI, do it — it's a small step that avoids a much bigger problem.</li>
+</ul>
+
+<h2>How teachers can use AI tools well</h2>
+<ul>
+<li><strong>Start with low-stakes tasks.</strong> Drafting a first-pass quiz or lesson outline is a safer starting point than fully automating grading of major assignments.</li>
+<li><strong>Redesign assignments around AI's existence.</strong> In-class writing, oral checks for understanding, and process-based grading (drafts, revisions) are harder to shortcut than a single take-home essay.</li>
+<li><strong>Be transparent with students.</strong> Tell students clearly what's allowed on each assignment — "AI to brainstorm, not to write" is a very different rule than "no AI at all," and students need to know which one applies.</li>
+<li><strong>Treat AI-detection scores as a signal, not a verdict.</strong> Given the false-positive risk, use detection tools to start a conversation with a student, not as standalone proof.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<details>
+<summary>Is using AI for homework considered cheating?</summary>
+<p>It depends entirely on your school's and teacher's specific policy, which can vary by class and even by individual assignment. Some allow AI for brainstorming or checking work but not for writing the final submission; others restrict it entirely. When you're not sure, ask directly — it's always better than guessing wrong.</p>
+</details>
+<details>
+<summary>Can AI-detection tools reliably catch AI-written essays?</summary>
+<p>Not reliably. AI-detection tools produce both false positives (flagging real human writing) and false negatives (missing AI text that's been edited), so most educators are advised to treat a detection score as one signal among several, not conclusive proof on its own.</p>
+</details>
+<details>
+<summary>What are the best AI tools for studying?</summary>
+<p>There's no single best option — general AI chat assistants (see our <a href="#best-ai-tools">Best AI Tools overview</a>) work well as an on-demand study partner for explaining concepts, and many subjects also have dedicated adaptive-learning or tutoring apps. The right choice depends on the subject and how you personally learn best.</p>
+</details>
+<details>
+<summary>Will AI replace teachers?</summary>
+<p>There's no credible evidence pointing that direction. AI is well-suited to narrow tasks like grading objective work, adaptive practice, and drafting — it isn't a substitute for the judgment, mentorship, classroom management, and relationship-building a human teacher provides.</p>
+</details>
+<details>
+<summary>How can parents support responsible AI use at home?</summary>
+<p>Ask what your child's school's AI policy actually says, talk openly about the difference between using AI to learn versus using it to skip learning, and treat it the same way you'd treat any other homework tool — with clear expectations rather than either a total ban or no rules at all.</p>
+</details>
+</div>
+
+<div class="callout"><strong>Bottom line:</strong> AI in education works best as a tutor, a drafting assistant, and an accessibility tool — not as a replacement for doing the actual thinking. Students and teachers who treat it that way tend to get the real benefits without the real risks.</div>
+
+</div>
+</article><section class="related">
+<div class="wrap narrow">
+<h2 style="font-size:1.3rem;">Keep reading</h2>
+<div class="grid-2">
+<a class="card" href="#benefits-of-ai" style="text-decoration:none;"><h3>Benefits of AI →</h3><p>The broader case for what AI is genuinely good at, beyond the classroom.</p></a>
+<a class="card" href="#is-ai-safe" style="text-decoration:none;"><h3>Is AI Safe? →</h3><p>A balanced look at privacy, misinformation, and bias — relevant for students too.</p></a>
+</div>
+</div>
+</section></div></section>
+</main>
+
+<footer class="site-footer">
+<div class="wrap">
+<div class="cols">
+<div>
+<h4>AIAtlas</h4>
+<p style="max-width:32ch; color:#9AA2BC; font-size:.88rem;">A free, plain-English guide to artificial intelligence and AI tools.</p>
+</div>
+<div>
+<h4>Site</h4>
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#blog">Blog</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</div>
+<div>
+<h4>Get in touch</h4>
+<ul><li><a href="mailto:taha.nadim.ts@gmail.com">taha.nadim.ts@gmail.com</a></li></ul>
+</div>
+</div>
+<div class="bottom">
+<span>© 2026 AIAtlas. All information is provided for educational purposes.</span>
+</div>
+</div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var btn = document.querySelector('.nav-toggle');
+  var nav = document.querySelector('nav.primary');
+  if (btn && nav) {
+    btn.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
+});
+
+</script>
+<script>
+
+(function(){
+  var titles = {"home": "AIAtlas \u2014 Learn Artificial Intelligence in Plain English", "about": "About \u2014 AIAtlas", "contact": "Contact \u2014 AIAtlas", "blog": "Blog \u2014 AIAtlas", "what-is-ai": "What Is AI? A Beginner's Guide to Artificial Intelligence", "what-are-ai-tools": "What Are AI Tools? A Simple Explanation for Beginners", "how-ai-works": "How AI Works \u2014 A Beginner-Friendly Explanation", "benefits-of-ai": "Benefits of AI \u2014 What Artificial Intelligence Is Actually Good For", "types-of-ai-tools": "Types of AI Tools \u2014 A Beginner's Map of the AI Landscape", "how-to-choose-ai-tool": "How to Choose an AI Tool \u2014 A Simple Decision Framework", "is-ai-safe": "Is AI Safe? A Balanced Look at Real Risks and Protections", "free-vs-paid-ai-tools": "Free vs Paid AI Tools \u2014 What You Actually Get for Upgrading", "ai-glossary": "AI Glossary \u2014 Common Artificial Intelligence Terms Explained", "best-ai-tools": "Best AI Tools \u2014 A General Overview by Category", "ai-in-education": "Use of AI in Education \u2014 A Complete, Plain-English Guide"};
+  var sections = document.querySelectorAll('.page-section');
+  var navLinks = document.querySelectorAll('nav.primary a');
+  function groupOf(id){
+    if (id === 'home' || id === 'about' || id === 'contact') return id;
+    return 'blog';
+  }
+  function show(id){
+    if (!document.getElementById('page-' + id)) id = 'home';
+    sections.forEach(function(s){ s.classList.toggle('is-active', s.id === 'page-' + id); });
+    var group = groupOf(id);
+    navLinks.forEach(function(a){
+      var hash = (a.getAttribute('href') || '').replace('#','');
+      a.classList.toggle('active', hash === group);
+    });
+    if (titles[id]) document.title = titles[id];
+    window.scrollTo(0,0);
+    var nav = document.querySelector('nav.primary');
+    if (nav) nav.classList.remove('open');
+  }
+  window.addEventListener('hashchange', function(){
+    show(location.hash.replace('#','') || 'home');
+  });
+  show(location.hash.replace('#','') || 'home');
+})();
+
+</script>
+</body>
+</html>
